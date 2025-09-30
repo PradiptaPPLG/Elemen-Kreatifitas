@@ -1,0 +1,2351 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elemen Kreativitas dalam Kewirausahaan</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .header h1 {
+            color: white;
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            color: rgba(255,255,255,0.9);
+            font-size: 1.2rem;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 40px;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+
+        .nav-btn {
+            padding: 12px 24px;
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .nav-btn:hover, .nav-btn.active {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .content-section {
+            display: none;
+            background: rgba(255,255,255,0.95);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+            animation: slideInRight 0.6s ease-out;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        .section-title {
+            color: #4a5568;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 2px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-left: 5px solid #667eea;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .card h3 {
+            color: #2d3748;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        .card p, .card ul {
+            line-height: 1.8;
+            color: #4a5568;
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, #a8edea 0%, #fed6e3 100%);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+
+        .comparison-table th, .comparison-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .comparison-table th {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            font-weight: 600;
+        }
+
+        .comparison-table tr:nth-child(even) {
+            background-color: #f7fafc;
+        }
+
+        .quiz-container {
+            margin-top: 30px;
+        }
+
+        .question-card {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .question-card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        }
+
+        .answer {
+            display: none;
+            background: white;
+            color: #333;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 15px;
+            border-left: 4px solid #4299e1;
+            animation: slideDown 0.3s ease-out;
+        }
+
+        .answer.show {
+            display: block;
+        }
+
+        .process-flow {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .process-step {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 50%;
+            width: 120px;
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-weight: 600;
+            margin: 10px;
+            position: relative;
+            animation: pulse 2s infinite;
+        }
+
+        .process-step::after {
+            content: '→';
+            position: absolute;
+            right: -30px;
+            font-size: 2rem;
+            color: #667eea;
+        }
+
+        .process-step:last-child::after {
+            display: none;
+        }
+
+        .floating-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .floating-element {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .floating-element:nth-child(1) { left: 10%; top: 20%; animation-delay: 0s; }
+        .floating-element:nth-child(2) { left: 80%; top: 30%; animation-delay: 1s; }
+        .floating-element:nth-child(3) { left: 60%; top: 70%; animation-delay: 2s; }
+        .floating-element:nth-child(4) { left: 30%; top: 80%; animation-delay: 3s; }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; max-height: 0; }
+            to { opacity: 1; max-height: 500px; }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            z-index: 1000;
+            transition: width 0.3s ease;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 { font-size: 2rem; }
+            .navigation { flex-direction: column; align-items: center; }
+            .process-flow { flex-direction: column; }
+            .process-step::after { transform: rotate(90deg); top: 100px; right: 50px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="progress-bar" id="progressBar"></div>
+    
+    <div class="floating-elements">
+        <div class="floating-element"></div>
+        <div class="floating-element"></div>
+        <div class="floating-element"></div>
+        <div class="floating-element"></div>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <h1>🚀 ELEMEN KREATIVITAS</h1>
+            <p>By: Pradipta Ganteng XI PPLG</p>
+        </div>
+
+        <div class="navigation">
+            <button class="nav-btn active" onclick="showSection('konsep')">💡 Konsep Kreativitas</button>
+            <button class="nav-btn" onclick="showSection('mindset')">🧠 Growth Mindset</button>
+            <button class="nav-btn" onclick="showSection('karakter')">⭐ Karakter Wirausaha</button>
+            <button class="nav-btn" onclick="showSection('eksplorasi')">🔍 Eksplorasi Ide</button>
+            <button class="nav-btn" onclick="showSection('inovasi')">🎯 Inovasi</button>
+            <button class="nav-btn" onclick="showSection('aplikasi')">⚡ Aplikasi Praktis</button>
+            <button class="nav-btn" onclick="showSection('quiz')">❓ Kuis Interaktif</button>
+        </div>
+
+        <!-- Konsep Kreativitas -->
+        <div id="konsep" class="content-section active">
+            <h2 class="section-title">💡 Konsep Kreativitas</h2>
+            
+            <div class="card">
+                <h3>Apa itu Kreativitas?</h3>
+                <p>Kreativitas adalah <span class="highlight">kemampuan untuk menciptakan sesuatu yang baru, asli, dan bernilai</span>. Dalam konteks kewirausahaan, kreativitas melibatkan:</p>
+                <ul>
+                    <li>🎨 Berpikir di luar kebiasaan (thinking outside the box)</li>
+                    <li>💡 Menghasilkan ide-ide inovatif dan solusi unik</li>
+                    <li>🔄 Menggabungkan elemen-elemen existing menjadi kombinasi baru</li>
+                    <li>👀 Melihat peluang yang tidak terlihat orang lain</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Model 4P Kreativitas</h3>
+                <div class="process-flow">
+                    <div class="process-step">👤 PERSON<br><small>Individu Kreatif</small></div>
+                    <div class="process-step">⚙️ PROCESS<br><small>Tahapan Kreatif</small></div>
+                    <div class="process-step">📦 PRODUCT<br><small>Hasil Karya</small></div>
+                    <div class="process-step">🌍 PRESS<br><small>Lingkungan</small></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Karakteristik Orang Kreatif</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
+                    <div>
+                        <h4>🔍 Keingintahuan Tinggi</h4>
+                        <p>Selalu bertanya dan ingin tahu lebih dalam</p>
+                    </div>
+                    <div>
+                        <h4>🔄 Fleksibilitas Berpikir</h4>
+                        <p>Mampu melihat dari berbagai sudut pandang</p>
+                    </div>
+                    <div>
+                        <h4>⚖️ Toleransi Ambiguitas</h4>
+                        <p>Nyaman dengan ketidakpastian</p>
+                    </div>
+                    <div>
+                        <h4>💪 Ketekunan</h4>
+                        <p>Tidak mudah menyerah dalam mengembangkan ide</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Growth Mindset -->
+        <div id="mindset" class="content-section">
+            <h2 class="section-title">🧠 Growth Mindset</h2>
+            
+            <div class="card">
+                <h3>Growth vs Fixed Mindset</h3>
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>🌱 Growth Mindset</th>
+                            <th>🔒 Fixed Mindset</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Melihat tantangan sebagai peluang</td>
+                            <td>Menghindari tantangan</td>
+                        </tr>
+                        <tr>
+                            <td>Belajar dari kegagalan</td>
+                            <td>Takut gagal</td>
+                        </tr>
+                        <tr>
+                            <td>Menghargai proses</td>
+                            <td>Fokus pada hasil</td>
+                        </tr>
+                        <tr>
+                            <td>Terbuka terhadap kritik</td>
+                            <td>Defensif terhadap kritik</td>
+                        </tr>
+                        <tr>
+                            <td>Terinspirasi oleh kesuksesan orang lain</td>
+                            <td>Merasa terancam oleh kesuksesan orang lain</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="card">
+                <h3>Cara Mengembangkan Growth Mindset</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px;">
+                    <div style="background: linear-gradient(135deg, #667eea, #764ba2); color: white; padding: 20px; border-radius: 10px;">
+                        <h4>💬 Gunakan Kata "Belum"</h4>
+                        <p>"Saya belum bisa" bukan "Saya tidak bisa"</p>
+                    </div>
+                    <div style="background: linear-gradient(135deg, #f093fb, #f5576c); color: white; padding: 20px; border-radius: 10px;">
+                        <h4>🎯 Fokus pada Proses</h4>
+                        <p>Hargai pembelajaran, bukan hanya hasil</p>
+                    </div>
+                    <div style="background: linear-gradient(135deg, #4facfe, #00f2fe); color: white; padding: 20px; border-radius: 10px;">
+                        <h4>📚 Belajar dari Kegagalan</h4>
+                        <p>Lihat kegagalan sebagai kesempatan belajar</p>
+                    </div>
+                    <div style="background: linear-gradient(135deg, #43e97b, #38f9d7); color: white; padding: 20px; border-radius: 10px;">
+                        <h4>🚀 Keluar dari Zona Nyaman</h4>
+                        <p>Lakukan hal baru secara konsisten</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Karakter Wirausaha -->
+        <div id="karakter" class="content-section">
+            <h2 class="section-title">⭐ Karakter Wirausaha Kreatif</h2>
+            
+            <div class="card">
+                <h3>5 Karakteristik Utama</h3>
+                <div style="display: flex; flex-direction: column; gap: 20px;">
+                    <div style="display: flex; align-items: center; padding: 20px; background: linear-gradient(135deg, #667eea, #764ba2); color: white; border-radius: 15px;">
+                        <div style="font-size: 3rem; margin-right: 20px;">🚀</div>
+                        <div>
+                            <h4>INOVATIF</h4>
+                            <p>Selalu mencari cara baru, tidak puas dengan status quo, berani mengambil risiko terkalkulasi</p>
+                        </div>
+                    </div>
+                    
+                    <div style="display: flex; align-items: center; padding: 20px; background: linear-gradient(135deg, #f093fb, #f5576c); color: white; border-radius: 15px;">
+                        <div style="font-size: 3rem; margin-right: 20px;">⚡</div>
+                        <div>
+                            <h4>PROAKTIF</h4>
+                            <p>Mengambil inisiatif tanpa menunggu perintah, mengantisipasi kebutuhan masa depan</p>
+                        </div>
+                    </div>
+                    
+                    <div style="display: flex; align-items: center; padding: 20px; background: linear-gradient(135deg, #4facfe, #00f2fe); color: white; border-radius: 15px;">
+                        <div style="font-size: 3rem; margin-right: 20px;">🔮</div>
+                        <div>
+                            <h4>VISIONER</h4>
+                            <p>Memiliki gambaran jelas tentang masa depan, mampu menginspirasi tim</p>
+                        </div>
+                    </div>
+                    
+                    <div style="display: flex; align-items: center; padding: 20px; background: linear-gradient(135deg, #43e97b, #38f9d7); color: white; border-radius: 15px;">
+                        <div style="font-size: 3rem; margin-right: 20px;">💪</div>
+                        <div>
+                            <h4>PERSISTENT</h4>
+                            <p>Pantang menyerah, bertahan menghadapi kesulitan, belajar dari kegagalan</p>
+                        </div>
+                    </div>
+                    
+                    <div style="display: flex; align-items: center; padding: 20px; background: linear-gradient(135deg, #fa709a, #fee140); color: white; border-radius: 15px;">
+                        <div style="font-size: 3rem; margin-right: 20px;">🎯</div>
+                        <div>
+                            <h4>BERORIENTASI PELUANG</h4>
+                            <p>Peka terhadap kebutuhan pasar, mengubah masalah menjadi peluang</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Eksplorasi Ide -->
+        <div id="eksplorasi" class="content-section">
+            <h2 class="section-title">🔍 Eksplorasi Ide</h2>
+            
+            <div class="card">
+                <h3>Teknik SCAMPER</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin: 20px 0;">
+                    <div style="text-align: center; padding: 20px; background: #f7fafc; border-radius: 10px;">
+                        <div style="font-size: 2rem; color: #667eea;">🔄</div>
+                        <h4>SUBSTITUTE</h4>
+                        <p>Mengganti komponen</p>
+                    </div>
+                    <div style="text-align: center; padding: 20px; background: #f7fafc; border-radius: 10px;">
+                        <div style="font-size: 2rem; color: #764ba2;">🤝</div>
+                        <h4>COMBINE</h4>
+                        <p>Menggabungkan elemen</p>
+                    </div>
+                    <div style="text-align: center; padding: 20px; background: #f7fafc; border-radius: 10px;">
+                        <div style="font-size: 2rem; color: #f093fb;">🔧</div>
+                        <h4>ADAPT</h4>
+                        <p>Mengadaptasi dari lain</p>
+                    </div>
+                    <div style="text-align: center; padding: 20px; background: #f7fafc; border-radius: 10px;">
+                        <div style="font-size: 2rem; color: #4facfe;">✨</div>
+                        <h4>MODIFY</h4>
+                        <p>Memodifikasi fitur</p>
+                    </div>
+                    <div style="text-align: center; padding: 20px; background: #f7fafc; border-radius: 10px;">
+                        <div style="font-size: 2rem; color: #43e97b;">🎭</div>
+                        <h4>PUT TO USE</h4>
+                        <p>Gunakan untuk lain</p>
+                    </div>
+                    <div style="text-align: center; padding: 20px; background: #f7fafc; border-radius: 10px;">
+                        <div style="font-size: 2rem; color: #fa709a;">❌</div>
+                        <h4>ELIMINATE</h4>
+                        <p>Menghilangkan bagian</p>
+                    </div>
+                    <div style="text-align: center; padding: 20px; background: #f7fafc; border-radius: 10px;">
+                        <div style="font-size: 2rem; color: #fee140;">🔄</div>
+                        <h4>REVERSE</h4>
+                        <p>Membalik proses</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Design Thinking Process</h3>
+                <div class="process-flow">
+                    <div class="process-step" style="background: linear-gradient(135deg, #667eea, #764ba2);">❤️ EMPATHIZE</div>
+                    <div class="process-step" style="background: linear-gradient(135deg, #f093fb, #f5576c);">📝 DEFINE</div>
+                    <div class="process-step" style="background: linear-gradient(135deg, #4facfe, #00f2fe);">💡 IDEATE</div>
+                    <div class="process-step" style="background: linear-gradient(135deg, #43e97b, #38f9d7);">🛠️ PROTOTYPE</div>
+                    <div class="process-step" style="background: linear-gradient(135deg, #fa709a, #fee140);">🧪 TEST</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Inovasi -->
+        <div id="inovasi" class="content-section">
+            <h2 class="section-title">🎯 Inovasi dan Strategi</h2>
+            
+            <div class="card">
+                <h3>Blue Ocean vs Red Ocean Strategy</h3>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px;">
+                    <div style="padding: 30px; background: linear-gradient(135deg, #ff6b6b, #ee5a52); color: white; border-radius: 15px; text-align: center;">
+                        <h4 style="font-size: 2rem; margin-bottom: 20px;">🌊 RED OCEAN</h4>
+                        <ul style="list-style: none; text-align: left;">
+                            <li>⚔️ Bersaing di pasar existing</li>
+                            <li>🎯 Mengalahkan kompetitor</li>
+                            <li>📊 Eksploitasi demand yang ada</li>
+                            <li>⚖️ Trade-off nilai dan biaya</li>
+                        </ul>
+                    </div>
+                    <div style="padding: 30px; background: linear-gradient(135deg, #4facfe, #00f2fe); color: white; border-radius: 15px; text-align: center;">
+                        <h4 style="font-size: 2rem; margin-bottom: 20px;">🏝️ BLUE OCEAN</h4>
+                        <ul style="list-style: none; text-align: left;">
+                            <li>🆕 Menciptakan pasar baru</li>
+                            <li>🚀 Kompetisi jadi irrelevant</li>
+                            <li>✨ Menciptakan demand baru</li>
+                            <li>🎪 Diferensiasi + low cost</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Contoh Sukses Indonesia</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
+                    <div style="padding: 20px; background: linear-gradient(135deg, #667eea, #764ba2); color: white; border-radius: 10px;">
+                        <h4>🏍️ GOJEK</h4>
+                        <p>Mengubah ojek tradisional menjadi super app dengan ekosistem lengkap</p>
+                    </div>
+                    <div style="padding: 20px; background: linear-gradient(135deg, #f093fb, #f5576c); color: white; border-radius: 10px;">
+                        <h4>✈️ TRAVELOKA</h4>
+                        <p>Mempermudah booking perjalanan online dengan teknologi AI</p>
+                    </div>
+                    <div style="padding: 20px; background: linear-gradient(135deg, #4facfe, #00f2fe); color: white; border-radius: 10px;">
+                        <h4>🛍️ BUKALAPAK</h4>
+                        <p>Memberdayakan warung tradisional dengan teknologi digital</p>
+                    </div>
+                    <div style="padding: 20px; background: linear-gradient(135deg, #43e97b, #38f9d7); color: white; border-radius: 10px;">
+                        <h4>🎓 RUANGGURU</h4>
+                        <p>Demokratisasi akses pendidikan berkualitas untuk semua</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Aplikasi Praktis -->
+        <div id="aplikasi" class="content-section">
+            <h2 class="section-title">⚡ Aplikasi Praktis</h2>
+            
+            <div class="card">
+                <h3>4 Area Inovasi Utama</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin: 20px 0;">
+                    <div style="padding: 25px; background: linear-gradient(135deg, #667eea, #764ba2); color: white; border-radius: 15px; text-align: center;">
+                        <div style="font-size: 3rem; margin-bottom: 15px;">📦</div>
+                        <h4>INOVASI PRODUK</h4>
+                        <p>Fitur baru, kualitas, estetika, kemudahan penggunaan</p>
+                    </div>
+                    <div style="padding: 25px; background: linear-gradient(135deg, #f093fb, #f5576c); color: white; border-radius: 15px; text-align: center;">
+                        <div style="font-size: 3rem; margin-bottom: 15px;">⚙️</div>
+                        <h4>INOVASI PROSES</h4>
+                        <p>Optimisasi workflow, teknologi baru, efisiensi operasional</p>
+                    </div>
+                    <div style="padding: 25px; background: linear-gradient(135deg, #4facfe, #00f2fe); color: white; border-radius: 15px; text-align: center;">
+                        <div style="font-size: 3rem; margin-bottom: 15px;">💼</div>
+                        <h4>INOVASI MODEL BISNIS</h4>
+                        <p>Cara baru menciptakan, memberikan, dan menangkap nilai</p>
+                    </div>
+                    <div style="padding: 25px; background: linear-gradient(135deg, #43e97b, #38f9d7); color: white; border-radius: 15px; text-align: center;">
+                        <div style="font-size: 3rem; margin-bottom: 15px;">📢</div>
+                        <h4>INOVASI MARKETING</h4>
+                        <p>Strategi komunikasi unik, channel baru, customer experience</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Hambatan Kreativitas & Solusi</h3>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div>
+                        <h4 style="color: #e53e3e; margin-bottom: 15px;">❌ HAMBATAN</h4>
+                        <ul style="space-y: 10px;">
+                            <li>😰 Fear of failure</li>
+                            <li>🎯 Perfectionism</li>
+                            <li>⏰ Time pressure</li>
+                            <li>💰 Resource constraints</li>
+                            <li>🏢 Organizational culture</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 style="color: #38a169; margin-bottom: 15px;">✅ SOLUSI</h4>
+                        <ul style="space-y: 10px;">
+                            <li>🛡️ Create safe space</li>
+                            <li>📚 Focus on learning</li>
+                            <li>⌚ Alokasi waktu kreativitas</li>
+                            <li>🤝 Lean experimentation</li>
+                            <li>🌱 Build innovation culture</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Kuis Interaktif -->
+        <div id="quiz" class="content-section">
+            <h2 class="section-title">❓ Kuis Interaktif</h2>
+            
+            <div class="quiz-container">
+                <div class="question-card" onclick="toggleAnswer('q1')">
+                    <h3>🤔 Soal 1: Growth Mindset</h3>
+                    <p>Jelaskan perbedaan antara growth mindset dan fixed mindset dalam konteks kewirausahaan. Berikan contoh nyata bagaimana seorang wirausaha dengan growth mindset merespons kegagalan.</p>
+                    <div id="q1" class="answer">
+                        <h4>📝 Pembahasan:</h4>
+                        <p><strong>Growth Mindset:</strong> Keyakinan bahwa kemampuan dapat dikembangkan melalui usaha dan pembelajaran</p>
+                        <p><strong>Fixed Mindset:</strong> Percaya bahwa kemampuan sudah tetap dan tidak bisa diubah</p>
+                        <br>
+                        <p><strong>Contoh:</strong> Ketika startup gagal, wirausaha dengan growth mindset akan:</p>
+                        <ul>
+                            <li>🔍 Menganalisis penyebab kegagalan</li>
+                            <li>📚 Belajar dari feedback pelanggan dan investor</li>
+                            <li>🚀 Menggunakan pengalaman untuk venture baru yang lebih baik</li>
+                            <li>💪 Tidak menyerah dan terus mencoba dengan strategi diperbaiki</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="question-card" onclick="toggleAnswer('q2')">
+                    <h3>🎯 Soal 2: Karakteristik Wirausaha</h3>
+                    <p>Sebutkan dan jelaskan 5 karakteristik utama wirausaha yang kreatif beserta contoh perilakunya dalam bisnis.</p>
+                    <div id="q2" class="answer">
+                        <h4>📝 Pembahasan:</h4>
+                        <div style="display: grid; gap: 15px;">
+                            <div>
+                                <strong>1. 🚀 Inovatif:</strong>
+                                <p>Selalu mencari cara baru, tidak puas dengan konvensional</p>
+                                <p><em>Contoh: Steve Jobs dengan desain revolusioner Apple</em></p>
+                            </div>
+                            <div>
+                                <strong>2. ⚡ Proaktif:</strong>
+                                <p>Mengambil inisiatif, tidak menunggu perintah</p>
+                                <p><em>Contoh: Anticipating market trends sebelum kompetitor</em></p>
+                            </div>
+                            <div>
+                                <strong>3. 🔮 Visioner:</strong>
+                                <p>Memiliki gambaran masa depan jelas, menginspirasi tim</p>
+                                <p><em>Contoh: Elon Musk dengan visi sustainable transport</em></p>
+                            </div>
+                            <div>
+                                <strong>4. 💪 Persistent:</strong>
+                                <p>Tidak mudah menyerah, belajar dari kegagalan</p>
+                                <p><em>Contoh: Jack Ma ditolak ratusan kali sebelum sukses</em></p>
+                            </div>
+                            <div>
+                                <strong>5. 🎯 Berorientasi Peluang:</strong>
+                                <p>Peka terhadap kebutuhan pasar, mengubah masalah jadi peluang</p>
+                                <p><em>Contoh: COVID-19 memunculkan bisnis telemedicine</em></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question-card" onclick="toggleAnswer('q3')">
+                    <h3>🎨 Soal 3: Design Thinking</h3>
+                    <p>Jelaskan tahapan Design Thinking dan berikan contoh penerapannya dalam mengembangkan aplikasi mobile untuk UMKM.</p>
+                    <div id="q3" class="answer">
+                        <h4>📝 Pembahasan Tahapan Design Thinking:</h4>
+                        <div style="display: grid; gap: 15px;">
+                            <div style="padding: 15px; background: #667eea; color: white; border-radius: 10px;">
+                                <strong>1. ❤️ EMPATHIZE: Memahami kebutuhan UMKM</strong>
+                                <ul>
+                                    <li>Interview pemilik warung dan toko kecil</li>
+                                    <li>Observasi kesulitan mengelola inventory</li>
+                                    <li>Memahami keterbatasan teknologi mereka</li>
+                                </ul>
+                            </div>
+                            <div style="padding: 15px; background: #f093fb; color: white; border-radius: 10px;">
+                                <strong>2. 📝 DEFINE: Merumuskan masalah</strong>
+                                <p>Problem statement: "UMKM membutuhkan solusi sederhana untuk mengelola stok, penjualan, dan keuangan"</p>
+                            </div>
+                            <div style="padding: 15px; background: #4facfe; color: white; border-radius: 10px;">
+                                <strong>3. 💡 IDEATE: Menghasilkan ide solusi</strong>
+                                <ul>
+                                    <li>Aplikasi inventory management user-friendly</li>
+                                    <li>Fitur POS sederhana</li>
+                                    <li>Dashboard keuangan basic</li>
+                                    <li>Integration dengan e-wallet</li>
+                                </ul>
+                            </div>
+                            <div style="padding: 15px; background: #43e97b; color: white; border-radius: 10px;">
+                                <strong>4. 🛠️ PROTOTYPE: Membuat prototipe</strong>
+                                <ul>
+                                    <li>Wireframe aplikasi</li>
+                                    <li>Mock-up interface</li>
+                                    <li>MVP dengan fitur utama</li>
+                                </ul>
+                            </div>
+                            <div style="padding: 15px; background: #fa709a; color: white; border-radius: 10px;">
+                                <strong>5. 🧪 TEST: Menguji dengan pengguna</strong>
+                                <ul>
+                                    <li>Beta testing dengan 10 UMKM</li>
+                                    <li>Gather feedback dan iterate</li>
+                                    <li>Perbaiki berdasarkan user experience</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question-card" onclick="toggleAnswer('q4')">
+                    <h3>🔧 Soal 4: Teknik SCAMPER</h3>
+                    <p>Apa yang dimaksud dengan teknik SCAMPER? Terapkan teknik ini untuk mengembangkan inovasi dari produk "payung" tradisional.</p>
+                    <div id="q4" class="answer">
+                        <h4>📝 SCAMPER adalah teknik kreativitas:</h4>
+                        <p><strong>S</strong>ubstitute, <strong>C</strong>ombine, <strong>A</strong>dapt, <strong>M</strong>odify, <strong>P</strong>ut to other use, <strong>E</strong>liminate, <strong>R</strong>everse</p>
+                        <br>
+                        <h4>🌂 Penerapan pada Payung:</h4>
+                        <div style="display: grid; gap: 10px;">
+                            <div style="padding: 10px; background: #f7fafc; border-radius: 8px;">
+                                <strong>🔄 Substitute:</strong> Ganti bahan kanvas dengan material anti-UV dan water-repellent yang lebih ringan
+                            </div>
+                            <div style="padding: 10px; background: #f7fafc; border-radius: 8px;">
+                                <strong>🤝 Combine:</strong> Gabungkan payung dengan power bank solar untuk charging gadget
+                            </div>
+                            <div style="padding: 10px; background: #f7fafc; border-radius: 8px;">
+                                <strong>🔧 Adapt:</strong> Adaptasi dari payung pantai - tambahkan fitur anchor untuk stability
+                            </div>
+                            <div style="padding: 10px; background: #f7fafc; border-radius: 8px;">
+                                <strong>✨ Modify:</strong> Modifikasi handle menjadi bluetooth speaker atau LED flashlight
+                            </div>
+                            <div style="padding: 10px; background: #f7fafc; border-radius: 8px;">
+                                <strong>🎭 Put to other use:</strong> Gunakan sebagai mini tent atau shade untuk outdoor activities
+                            </div>
+                            <div style="padding: 10px; background: #f7fafc; border-radius: 8px;">
+                                <strong>❌ Eliminate:</strong> Hilangkan spoke tradisional, gunakan frame inflatable yang compact
+                            </div>
+                            <div style="padding: 10px; background: #f7fafc; border-radius: 8px;">
+                                <strong>🔄 Reverse:</strong> Reverse opening mechanism - buka dari dalam ke luar untuk menghindari tetesan air
+                            </div>
+                        </div>
+                        <br>
+                        <div style="padding: 20px; background: linear-gradient(135deg, #667eea, #764ba2); color: white; border-radius: 10px; text-align: center;">
+                            <h4>💡 Hasil: "Smart Umbrella"</h4>
+                            <p>Dengan fitur solar charging, bluetooth speaker, LED light, dan compact folding design</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question-card" onclick="toggleAnswer('q5')">
+                    <h3>🌊 Soal 5: Blue Ocean Strategy</h3>
+                    <p>Jelaskan perbedaan antara Blue Ocean Strategy dan Red Ocean Strategy. Berikan contoh perusahaan Indonesia yang menerapkan Blue Ocean Strategy.</p>
+                    <div id="q5" class="answer">
+                        <h4>📝 Perbedaan Strategi:</h4>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 20px 0;">
+                            <div style="padding: 20px; background: #ff6b6b; color: white; border-radius: 10px;">
+                                <h4>🌊 RED OCEAN STRATEGY</h4>
+                                <ul>
+                                    <li>Bersaing di pasar yang sudah ada</li>
+                                    <li>Mengalahkan kompetitor</li>
+                                    <li>Eksploitasi demand yang ada</li>
+                                    <li>Trade-off antara nilai dan biaya</li>
+                                </ul>
+                            </div>
+                            <div style="padding: 20px; background: #4facfe; color: white; border-radius: 10px;">
+                                <h4>🏝️ BLUE OCEAN STRATEGY</h4>
+                                <ul>
+                                    <li>Menciptakan pasar baru tanpa kompetitor</li>
+                                    <li>Membuat kompetisi menjadi irrelevant</li>
+                                    <li>Menciptakan dan menangkap demand baru</li>
+                                    <li>Mengejar diferensiasi dan low cost</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div style="padding: 25px; background: linear-gradient(135deg, #43e97b, #38f9d7); color: white; border-radius: 15px;">
+                            <h4>🏍️ Contoh: GOJEK menerapkan Blue Ocean Strategy</h4>
+                            <ul>
+                                <li>✨ Menciptakan pasar baru "super app" di Indonesia</li>
+                                <li>🔗 Mengintegrasikan transportasi, food delivery, payment, dan berbagai layanan</li>
+                                <li>🎯 Tidak ada kompetitor langsung saat launch</li>
+                                <li>🔄 Mengubah ojek dari transportation menjadi lifestyle platform</li>
+                                <li>🌐 Menciptakan ekosistem yang belum pernah ada sebelumnya</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question-card" onclick="toggleAnswer('q6')">
+                    <h3>🚧 Soal 6: Hambatan Kreativitas</h3>
+                    <p>Identifikasi 5 hambatan kreativitas dalam organisasi dan berikan solusi untuk mengatasinya.</p>
+                    <div id="q6" class="answer">
+                        <h4>📝 5 Hambatan dan Solusi:</h4>
+                        <div style="display: grid; gap: 15px;">
+                            <div style="padding: 15px; border-left: 5px solid #e53e3e; background: #fed7d7; border-radius: 0 10px 10px 0;">
+                                <strong>😰 1. Fear of Failure (Takut Gagal)</strong>
+                                <p><strong>Solusi:</strong> Ciptakan budaya "fail fast, learn faster", celebrate intelligent failures, berikan psychological safety</p>
+                            </div>
+                            <div style="padding: 15px; border-left: 5px solid #d69e2e; background: #faf089; border-radius: 0 10px 10px 0;">
+                                <strong>🏢 2. Hierarchical Structure (Struktur Hierarki Kaku)</strong>
+                                <p><strong>Solusi:</strong> Flat organization, open door policy, cross-functional teams, reverse mentoring</p>
+                            </div>
+                            <div style="padding: 15px; border-left: 5px solid #3182ce; background: #bee3f8; border-radius: 0 10px 10px 0;">
+                                <strong>⏰ 3. Time Pressure (Tekanan Waktu)</strong>
+                                <p><strong>Solusi:</strong> Alokasikan 20% waktu untuk eksplorasi, innovation sprints, time boxing untuk kreativitas</p>
+                            </div>
+                            <div style="padding: 15px; border-left: 5px solid #38a169; background: #c6f6d5; border-radius: 0 10px 10px 0;">
+                                <strong>💰 4. Resource Constraints (Keterbatasan Sumber Daya)</strong>
+                                <p><strong>Solusi:</strong> Innovation budget, lean experimentation, partnership untuk resource sharing, crowdsourcing ide</p>
+                            </div>
+                            <div style="padding: 15px; border-left: 5px solid #805ad5; background: #e9d8fd; border-radius: 0 10px 10px 0;">
+                                <strong>👥 5. Groupthink (Pemikiran Seragam)</strong>
+                                <p><strong>Solusi:</strong> Diverse team composition, devil's advocate approach, external perspectives, anonymous idea submission</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question-card" onclick="toggleAnswer('q7')">
+                    <h3>🗺️ Soal 7: Mind Mapping</h3>
+                    <p>Bagaimana cara menggunakan teknik Mind Mapping untuk mengeksplorasi peluang bisnis di sektor pendidikan?</p>
+                    <div id="q7" class="answer">
+                        <h4>📝 Mind Mapping untuk Bisnis Pendidikan:</h4>
+                        <div style="text-align: center; margin: 20px 0; padding: 20px; background: linear-gradient(135deg, #667eea, #764ba2); color: white; border-radius: 15px;">
+                            <h3>🎓 BISNIS PENDIDIKAN</h3>
+                        </div>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+                            <div style="padding: 20px; background: #f093fb; color: white; border-radius: 10px;">
+                                <h4>🎯 TARGET MARKET</h4>
+                                <ul>
+                                    <li>Anak-anak (TK, SD)</li>
+                                    <li>Remaja (SMP, SMA)</li>
+                                    <li>Dewasa (Kuliah, Professional)</li>
+                                    <li>Senior (Lifelong learning)</li>
+                                </ul>
+                            </div>
+                            <div style="padding: 20px; background: #4facfe; color: white; border-radius: 10px;">
+                                <h4>📱 FORMAT PEMBELAJARAN</h4>
+                                <ul>
+                                    <li>Online</li>
+                                    <li>Offline</li>
+                                    <li>Hybrid</li>
+                                    <li>Mobile learning</li>
+                                </ul>
+                            </div>
+                            <div style="padding: 20px; background: #43e97b; color: white; border-radius: 10px;">
+                                <h4>📚 JENIS KONTEN</h4>
+                                <ul>
+                                    <li>Akademik</li>
+                                    <li>Skill-based</li>
+                                    <li>Soft skills</li>
+                                    <li>Hobi & Interest</li>
+                                </ul>
+                            </div>
+                            <div style="padding: 20px; background: #fa709a; color: white; border-radius: 10px;">
+                                <h4>💼 MODEL BISNIS</h4>
+                                <ul>
+                                    <li>Subscription</li>
+                                    <li>Course-based</li>
+                                    <li>Freemium</li>
+                                    <li>Corporate training</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div style="margin-top: 20px; padding: 20px; background: #f7fafc; border-radius: 10px;">
+                            <h4>💡 Peluang yang Teridentifikasi:</h4>
+                            <ul>
+                                <li>🎯 Platform microlearning untuk working professionals</li>
+                                <li>🎮 Gamification untuk anak-anak belajar matematika</li>
+                                <li>🥽 Virtual reality untuk simulasi praktikum sains</li>
+                                <li>🤖 AI-powered personal tutor</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question-card" onclick="toggleAnswer('q8')">
+                    <h3>💥 Soal 8: Disruptive Innovation</h3>
+                    <p>Jelaskan konsep Disruptive Innovation dan berikan analisis bagaimana Gojek melakukan disrupsi terhadap industri transportasi tradisional di Indonesia.</p>
+                    <div id="q8" class="answer">
+                        <h4>📝 Konsep Disruptive Innovation:</h4>
+                        <p style="padding: 15px; background: #e6fffa; border-radius: 10px; border-left: 5px solid #38b2ac;">
+                            <strong>Disruptive Innovation</strong> adalah inovasi yang mengubah atau menggantikan teknologi, produk, atau layanan yang sudah mapan dengan solusi yang lebih sederhana, terjangkau, dan accessible.
+                        </p>
+                        
+                        <h4 style="margin-top: 25px;">🏍️ Analisis Disrupsi Gojek:</h4>
+                        
+                        <div style="display: grid; gap: 20px; margin: 20px 0;">
+                            <div style="padding: 20px; background: #fed7d7; border-radius: 10px;">
+                                <h4>❌ Kondisi Sebelum Gojek:</h4>
+                                <ul>
+                                    <li><strong>Ojek konvensional:</strong> tidak terorganisir, tarif tidak jelas, susah ditemukan</li>
+                                    <li><strong>Taksi:</strong> mahal, sering menolak penumpang, tidak fleksibel</li>
+                                </ul>
+                            </div>
+                            
+                            <div style="padding: 20px; background: #c6f6d5; border-radius: 10px;">
+                                <h4>🚀 Disrupsi Gojek:</h4>
+                                <ol>
+                                    <li><strong>Technology Platform:</strong> Aplikasi mobile menghubungkan driver dan penumpang</li>
+                                    <li><strong>Pricing Transparency:</strong> Tarif jelas dan kompetitif</li>
+                                    <li><strong>Convenience:</strong> Pesan dari mana saja, tracking real-time</li>
+                                    <li><strong>Quality Control:</strong> Rating system, professional drivers</li>
+                                    <li><strong>Ecosystem Expansion:</strong> Dari transportasi ke super app</li>
+                                </ol>
+                            </div>
+                            
+                            <div style="padding: 20px; background: linear-gradient(135deg, #667eea, #764ba2); color: white; border-radius: 10px;">
+                                <h4>⚡ Dampak Disruptif:</h4>
+                                <ul>
+                                    <li>🏗️ Mengorganisir sektor informal (ojek pangkalan)</li>
+                                    <li>💼 Menciptakan lapangan kerja baru (driver partner)</li>
+                                    <li>💳 Mengubah behavior konsumen (cashless society)</li>
+                                    <li>🔄 Memaksa industri lama beradaptasi (taksi online)</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question-card" onclick="toggleAnswer('q9')">
+                    <h3>🧩 Soal 9: Creative Problem Solving</h3>
+                    <p>Dalam konteks penciptaan gagasan baru, jelaskan apa yang dimaksud dengan "Creative Problem Solving" dan berikan langkah-langkahnya dengan contoh kasus nyata.</p>
+                    <div id="q9" class="answer">
+                        <h4>📝 Creative Problem Solving (CPS):</h4>
+                        <p style="padding: 15px; background: #e6fffa; border-radius: 10px; border-left: 5px solid #38b2ac;">
+                            Pendekatan sistematis untuk menyelesaikan masalah dengan menggunakan kreativitas dan thinking skills.
+                        </p>
+                        
+                        <h4>🔄 Langkah-langkah CPS:</h4>
+                        <div style="display: grid; gap: 15px; margin: 20px 0;">
+                            <div style="padding: 15px; background: #667eea; color: white; border-radius: 10px;">
+                                <strong>1. 🔍 Problem Finding/Identification</strong>
+                                <p>Identifikasi masalah yang sebenarnya, distinguish symptoms from root causes</p>
+                            </div>
+                            <div style="padding: 15px; background: #f093fb; color: white; border-radius: 10px;">
+                                <strong>2. 📊 Fact Finding</strong>
+                                <p>Kumpulkan data dan informasi relevan, understand context dan stakeholders</p>
+                            </div>
+                            <div style="padding: 15px; background: #4facfe; color: white; border-radius: 10px;">
+                                <strong>3. ❓ Problem Definition</strong>
+                                <p>Reformulasi masalah dalam bentuk "How might we...", ensure problem statement yang actionable</p>
+                            </div>
+                            <div style="padding: 15px; background: #43e97b; color: white; border-radius: 10px;">
+                                <strong>4. 💡 Idea Finding</strong>
+                                <p>Generate multiple alternative solutions, use brainstorming, lateral thinking</p>
+                            </div>
+                            <div style="padding: 15px; background: #fa709a; color: white; border-radius: 10px;">
+                                <strong>5. ⚖️ Solution Finding</strong>
+                                <p>Evaluate dan select best ideas, consider feasibility, impact, resources</p>
+                            </div>
+                            <div style="padding: 15px; background: #fee140; color: #2d3748; border-radius: 10px;">
+                                <strong>6. ✅ Acceptance Finding</strong>
+                                <p>Plan implementation, address potential obstacles dan resistance</p>
+                            </div>
+                        </div>
+                        
+                        <div style="padding: 25px; background: linear-gradient(135deg, #667eea, #764ba2); color: white; border-radius: 15px; margin-top: 20px;">
+                            <h4>♻️ Contoh Kasus: Masalah Sampah Plastik</h4>
+                            <ol>
+                                <li><strong>Problem:</strong> Banyaknya sampah plastik di lingkungan</li>
+                                <li><strong>Fact Finding:</strong> Indonesia penghasil sampah plastik terbesar ke-2 dunia</li>
+                                <li><strong>Problem Definition:</strong> "How might we reduce plastic waste while creating economic value?"</li>
+                                <li><strong>Idea Finding:</strong> Plastic recycling, alternative materials, circular economy</li>
+                                <li><strong>Solution:</strong> Startup seperti Waste4Change, Octopus Indonesia</li>
+                                <li><strong>Implementation:</strong> Partnership dengan communities, education programs</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question-card" onclick="toggleAnswer('q10')">
+                    <h3>🌱 Soal 10: Mengembangkan Growth Mindset dalam Tim</h3>
+                    <p>Bagaimana cara mengembangkan growth mindset dalam tim startup? Berikan 5 strategi praktis beserta contoh implementasinya.</p>
+                    <div id="q10" class="answer">
+                        <h4>📝 5 Strategi Mengembangkan Growth Mindset:</h4>
+                        
+                        <div style="display: grid; gap: 20px; margin: 20px 0;">
+                            <div style="padding: 20px; background: #667eea; color: white; border-radius: 15px;">
+                                <h4>1. 🎉 Embrace Failure sebagai Learning Opportunity</h4>
+                                <p><strong>Implementasi:</strong> "Failure parties" untuk celebrate lessons learned</p>
+                                <ul>
+                                    <li>Monthly sharing session tentang mistakes dan insights</li>
+                                    <li>Create "failure wall" untuk mendokumentasikan pembelajaran</li>
+                                </ul>
+                            </div>
+                            
+                            <div style="padding: 20px; background: #f093fb; color: white; border-radius: 15px;">
+                                <h4>2. 🎯 Focus on Process, Not Just Results</h4>
+                                <p><strong>Implementasi:</strong> OKRs yang include learning objectives</p>
+                                <ul>
+                                    <li>Measure experiments conducted, not just successful ones</li>
+                                    <li>Recognize effort dan improvement, bukan hanya achievement</li>
+                                </ul>
+                            </div>
+                            
+                            <div style="padding: 20px; background: #4facfe; color: white; border-radius: 15px;">
+                                <h4>3. 📚 Continuous Learning Culture</h4>
+                                <p><strong>Implementasi:</strong> Learning budget untuk setiap team member</p>
+                                <ul>
+                                    <li>Friday learning sessions, book club, online course allowance</li>
+                                    <li>Encourage knowledge sharing dan cross-training</li>
+                                </ul>
+                            </div>
+                            
+                            <div style="padding: 20px; background: #43e97b; color: white; border-radius: 15px;">
+                                <h4>4. 📣 Constructive Feedback System</h4>
+                                <p><strong>Implementasi:</strong> Regular 360-degree feedback</p>
+                                <ul>
+                                    <li>Weekly retrospectives, peer review sessions</li>
+                                    <li>Train team on giving dan receiving feedback effectively</li>
+                                </ul>
+                            </div>
+                            
+                            <div style="padding: 20px; background: #fa709a; color: white; border-radius: 15px;">
+                                <h4>5. 🚀 Challenge Comfort Zones</h4>
+                                <p><strong>Implementasi:</strong> Rotation assignments, stretch projects</p>
+                                <ul>
+                                    <li>Engineers try marketing, marketers try coding</li>
+                                    <li>Set "learning goals" beyond performance goals</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div style="padding: 25px; background: linear-gradient(135deg, #667eea, #764ba2); color: white; border-radius: 15px; margin-top: 20px;">
+                            <h4>📊 Measurement:</h4>
+                            <ul>
+                                <li>📈 Survey team mindset quarterly</li>
+                                <li>📚 Track learning activities participation</li>
+                                <li>💡 Monitor innovation metrics (ideas generated, experiments run)</li>
+                                <li>👀 Observe behavior change in facing challenges</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                 <div class="question-card" onclick="toggleAnswer('q11')">
+                    <h3>📊 Soal 11: Mengukur Kreativitas</h3>
+                    <p>Bagaimana cara mengukur kreativitas dalam tim? Berikan 5 metrik atau indikator yang dapat digunakan beserta penjelasannya.</p>
+                    <div id="q11" class="answer">
+                        <h4>📝 5 Metrik Mengukur Kreativitas dalam Tim:</h4>
+                        <div style="display: grid; gap: 15px;">
+                            <div style="padding: 15px; border-left: 5px solid #3182ce; background: #bee3f8; border-radius: 0 10px 10px 0;">
+                                <strong>💡 1. Number of Ideas Generated</strong>
+                                <p>Jumlah ide yang dihasilkan dalam brainstorming sessions atau innovation workshops. Indikator kuantitatif dari produktivitas kreatif.</p>
+                            </div>
+                            <div style="padding: 15px; border-left: 5px solid #38a169; background: #c6f6d5; border-radius: 0 10px 10px 0;">
+                                <strong>🚀 2. Implementation Rate</strong>
+                                <p>Persentase ide yang berhasil diimplementasikan menjadi proyek nyata. Menunjukkan efektivitas dalam mengubah ide menjadi aksi.</p>
+                            </div>
+                            <div style="padding: 15px; border-left: 5px solid #805ad5; background: #e9d8fd; border-radius: 0 10px 10px 0;">
+                                <strong>🔄 3. Experimentation Frequency</strong>
+                                <p>Seberapa sering tim melakukan eksperimen atau prototyping. Metrik ini mencerminkan willingness untuk mencoba hal baru dan belajar dari kegagalan.</p>
+                            </div>
+                            <div style="padding: 15px; border-left: 5px solid #d69e2e; background: #faf089; border-radius: 0 10px 10px 0;">
+                                <strong>🌟 4. Employee Engagement in Creative Activities</strong>
+                                <p>Tingkat partisipasi anggota tim dalam kegiatan kreatif seperti hackathons, innovation challenges, atau training kreatif. Indikator budaya inovasi.</p>
+                     </div>
+                     </div>
+                     </div>
+                     </div>
+
+                     <div class="question-card" onclick="toggleAnswer('q12')">
+                    <h3>📚 Soal 12: Analisis Kreativitas Produk</h3>
+                    <p>Pilih sebuah produk sehari-hari (misal botol minum, sepatu, atau tas). Jelaskan 5 cara bagaimana produk tersebut bisa dikembangkan secara kreatif menggunakan pendekatan SCAMPER atau teknik inovasi lainnya.</p>
+                    <div id="q12" class="answer">
+                        <h4>📝 Jawaban Contoh (Botol Minum):</h4>
+                        <div style="display: grid; gap: 15px;">
+                            <div style="padding: 15px; border-left: 5px solid #e53e3e; background: #fed7d7; border-radius: 0 10px 10px 0;">
+                                <strong>💡 1. Substitute</strong>
+                                <p>Ganti bahan plastik dengan stainless steel atau bahan ramah lingkungan.</p>
+                            </div>
+                            <div style="padding: 15px; border-left: 5px solid #d69e2e; background: #faf089; border-radius: 0 10px 10px 0;">
+                                <strong>🤝 2. Combine</strong>
+                                <p>Gabungkan dengan filter air atau infuser buah.</p>
+                            </div>
+                            <div style="padding: 15px; border-left: 5px solid #3182ce; background: #bee3f8; border-radius: 0 10px 10px 0;">
+                                <strong>🔧 3. Adapt</strong>
+                                <p>Adaptasi desain botol lipat agar mudah dibawa saat traveling.</p>
+                            </div>
+                            <div style="padding: 15px; border-left: 5px solid #38a169; background: #c6f6d5; border-radius: 0 10px 10px 0;">
+                                <strong>✨ 4. Modify</strong>
+                                <p>Modifikasi tutup agar bisa jadi gelas mini.</p>
+                            </div>
+                            <div style="padding: 15px; border-left: 5px solid #805ad5; background: #e9d8fd; border-radius: 0 10px 10px 0;">
+                                <strong>🔄 5. Reverse / Eliminate</strong>
+                                <p>Hapus desain konvensional, buat bentuk ergonomis dan mudah dicuci.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+<!--/////////////////// SOAL 13 ////////////////////-->
+                <div class="question-card" onclick="toggleAnswer('q13')">
+                    <h3>🧠 Soal 13: Teknik Brainstorming Efektif</h3>
+                    <p>Jelaskan 5 teknik brainstorming yang efektif untuk menghasilkan ide-ide kreatif dalam tim. Berikan contoh bagaimana masing-masing teknik dapat diterapkan dalam sesi brainstorming.</p>
+                    <div id="q13" class="answer">
+                        <h4>📝 5 Teknik Brainstorming Efektif:</h4>
+                        <div style="display: grid; gap: 20px; margin: 20px 0;">
+                            <div style="padding: 20px; background: #667eea; color: white; border-radius: 15px;">
+                                <h4>1. 🧩 Mind Mapping</h4>
+                                <p><strong>Deskripsi:</strong> Visualisasi ide dengan menghubungkan konsep utama ke sub-ide.</p>
+                                <p><strong>Contoh:</strong> Mulai dengan topik "Inovasi Produk", cabang ke "Fitur Baru", "Desain", "Target Market".</p>
+                            </div>
+                            
+                            <div style="padding: 20px; background: #f093fb; color: white; border-radius: 15px;">
+                                <h4>2. 💭 Brainwriting</h4>
+                                <p><strong>Deskripsi:</strong> Setiap anggota menulis ide secara individu sebelum dibagikan ke grup.</p>
+                                <p><strong>Contoh:</strong> Berikan waktu 5 menit untuk menulis ide di kertas, lalu tukar dan bangun ide dari kertas orang lain.</p>
+                            </div>
+                            
+                            <div style="padding: 20px; background: #4facfe; color: white; border-radius: 15px;">
+                                <h4>3. 🔄 Round Robin</h4>
+                                <p><strong>Deskripsi:</strong> Setiap anggota secara bergiliran menyumbang satu ide tanpa interupsi.</p>
+                                <p><strong>Contoh:</strong> Mulai dari satu orang, lalu lanjutkan searah jarum jam hingga semua berkontribusi.</p>
+                            </div>
+                            
+                            <div style="padding: 20px; background: #43e97b ; color: white; border-radius: 15px;">
+                                <h4>4. 🎭 Role Storming</h4>
+                                <p><strong>Deskripsi:</strong> Anggota berpura-pura menjadi orang lain (misal pelanggan, kompetitor) untuk melihat masalah dari perspektif berbeda.</p>
+                                <p><strong>Contoh:</strong> "Jika saya adalah pelanggan, apa yang saya inginkan dari produk ini?"</p>
+                                </div>
+                        </div>
+                        <div style="padding: 20px; background: #bde943 ; color: white; border-radius: 15px;">
+                                <h4>5. ❓ Starbursting</h4>
+                                <p><strong>Deskripsi:</strong>Fokus pada pertanyaan daripada jawaban untuk mengeksplorasi ide secara mendalam.</p>
+                                <p><strong>Contoh:</strong>Gambarkan bintang dengan 6 titik, tuliskan ide utama di tengah, dan ajukan pertanyaan seperti "Apa?", "Siapa?", "Dimana?", "Kapan?", "Mengapa?", dan "Bagaimana?" di setiap titik untuk menggali berbagai aspek ide.</p>
+                        </div>   
+                        </div>
+                </div>
+
+<!--/////////////////// SOAL 14 ////////////////////-->
+
+                 <div class="question-card" onclick="toggleAnswer('q14')">
+                 <h3>📚 Soal 14: Kreativitas dalam Pemecahan Masalah Nyata</h3>
+                 <p>Sebuah perusahaan ritel mengalami penurunan penjualan akibat munculnya e-commerce besar. Jelaskan 5 strategi kreatif yang dapat dilakukan untuk bertahan dan tetap bersaing.</p>
+                    <div id="q14" class="answer">
+                        <h4>📝 Jawaban:</h4>
+                        <div style="display: grid; gap: 20px; margin: 20px 0;">
+                            <div style="padding: 20px; background: #667eea; color: white; border-radius: 15px;">
+                                <h4>💡 1. Diferensiasi Layanan</h4>
+                                <p>Tawarkan pengalaman belanja unik seperti personal shopper atau konsultasi produk di toko.</p>
+                            </div>
+                            
+                            <div style="padding: 20px; background: #f093fb; color: white; border-radius: 15px;">
+                                <h4>📲 2. Integrasi Online-Offline (O2O)</h4>
+                                <p>Sediakan aplikasi untuk cek stok, pesan online, lalu ambil di toko (click & collect).</p>
+                            </div>
+                            
+                            <div style="padding: 20px; background: #4facfe; color: white; border-radius: 15px;">
+                                <h4>🎯 3. Program Loyalitas Kreatif</h4>
+                                <p>Buat membership dengan gamifikasi, poin bisa ditukar diskon atau hadiah eksklusif.</p>
+                            </div>
+                            
+                            <div style="padding: 20px; background: #43e97b ; color: white; border-radius: 15px;">
+                                <h4>🌱 4. Kolaborasi dengan UMKM Lokal</h4>
+                                <p>Jual produk eksklusif dari produsen lokal untuk menarik konsumen yang mencari keunikan.</p>
+                            </div>
+    
+                            <div style="padding: 20px; background: #fa709a ; color: white; border-radius: 15px;">
+                                <h4>🚀 5. Event & Komunitas</h4>
+                                <p>Gelar workshop, demo produk, atau event komunitas untuk membangun engagement dan diferensiasi dari e-commerce murni online.</p>
+                            </div>
+                        </div>
+                    </div>
+                 </div>
+
+<!--/////////////////// SOAL 15 ////////////////////-->
+
+                <div class="question-card" onclick="toggleAnswer('q15')">
+                    <h3>📚 Soal 15: Peran Kreativitas dalam Inovasi Produk</h3>
+                    <p>Jelaskan bagaimana kreativitas berperan dalam proses inovasi produk. Berikan 5 contoh penerapannya dalam industri yang berbeda.</p>
+                    <div id="q15" class="answer">
+                        <h4>📝 Jawaban:</h4>
+                        <div style="display: grid; gap: 15px;">
+                            <div style="padding: 15px; border-left: 5px solid #e53e3e; background: #fed7d7; border-radius: 0 10px 10px 0;">
+                                <strong>🎨 1. Fashion</strong>
+                                <p>Mendesain pakaian ramah lingkungan dengan bahan daur ulang.</p>
+                            </div>
+                            <div style="padding: 15px; border-left: 5px solid #d69e2e; background: #faf089; border-radius: 0 10px 10px 0;">
+                                <strong>📱 2. Teknologi</strong>
+                                <p>Membuat smartphone lipat yang lebih praktis dan portable.</p>
+                            </div>
+                            <div style="padding: 15px; border-left: 5px solid #3182ce; background: #bee3f8; border-radius: 0 10px 10px 0;">
+                                <strong>🍔 3. Kuliner</strong>
+                                <p>Menghadirkan menu fusion (gabungan makanan tradisional & modern).</p>
+                            </div>
+                            <div style="padding: 15px; border-left: 5px solid #38a169; background: #c6f6d5; border-radius: 0 10px 10px 0;">
+                                <strong>🚗 4. Otomotif</strong>
+                                <p>Mobil listrik dengan fitur autopilot yang ramah lingkungan.</p>
+                            </div>
+                            <div style="padding: 15px; border-left: 5px solid #805ad5; background: #e9d8fd; border-radius: 0 10px 10px 0;">
+                                <strong>🏥 5. Kesehatan</strong>
+                                <p>Alat kesehatan wearable untuk monitoring kondisi pasien secara real-time.</p>
+                            </div>
+                            <div style="padding: 15px; border-left: 5px solid #805ad5; background: #e9d8fd; border-radius: 0 10px 10px 0;">
+                                <strong>🎮 5. Hiburan</strong>
+                                <p>Game edukasi interaktif berbasis VR untuk anak-anak.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+<!--/////////////////// SOAL 16 ////////////////////-->                
+                <div class="question-card" onclick="toggleAnswer('q16')">
+               <h3>📚 Soal 16: Kreativitas dalam Pemecahan Masalah</h3>
+               <p>Bagaimana kreativitas dapat membantu seorang wirausaha dalam menghadapi masalah bisnis yang kompleks? Jelaskan 5 strategi kreatif yang bisa digunakan beserta contoh penerapannya.</p>
+                    <div id="q16" class="answer">
+                        <h4>📝 Jawaban:</h4>
+                        <div style="display: grid; gap: 20px; margin: 20px 0;">
+                            <div style="padding: 20px; background: #667eea; color: white; border-radius: 15px;">
+                                <h4>💡 1. Lateral Thinking</h4>
+                                <p>Melihat masalah dari sudut pandang berbeda.</p>
+                                <p><strong>Contoh:</strong> Mengubah toko offline yang sepi menjadi toko online dengan jangkauan lebih luas.</p>
+                            </div>
+                            
+                            <div style="padding: 20px; background: #f093fb; color: white; border-radius: 15px;">
+                                <h4>🤝 2. Co-Creation dengan Pelanggan</h4>
+                                <p>Melibatkan konsumen dalam memberi ide.</p>
+                                <p><strong>Contoh:</strong> Brand makanan meminta pelanggan memilih varian rasa baru lewat voting online</p>
+                            </div>
+                            
+                            <div style="padding: 20px; background: #4facfe; color: white; border-radius: 15px;">
+                                <h4>🔄 3. Analogi Kreatif</h4>
+                                <p>Mengambil inspirasi dari bidang lain.</p>
+                                <p><strong>Contoh:</strong> Aplikasi transportasi online terinspirasi dari konsep matching di e-commerce.</p>
+                            </div>
+                            
+                            <div style="padding: 20px; background: #43e97b ; color: white; border-radius: 15px;">
+                                <h4>🎯 4. Prototyping Cepat</h4>
+                                <p>Membuat versi sederhana untuk diuji.</p>
+                                <p><strong>Contoh:</strong> Startup membuat MVP aplikasi sebelum meluncurkan full version.</p>
+                            </div>
+
+                            <div style="padding: 20px; background: #e9bd43 ; color: white; border-radius: 15px;">
+                                <h4>⚡ 5. Reframing Problem</h4>
+                                <p>Merumuskan ulang masalah menjadi peluang.</p>
+                                <p><strong>Contoh:</strong> Alih-alih melihat pandemi sebagai hambatan, banyak usaha beralih ke layanan delivery dan digital services.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            
+<!--/////////////////// SOAL BONUS ////////////////////-->
+
+                <div class="question-card" onclick="toggleAnswer('q17')">
+                    <h4>📚 Soal 17: Kolaborasi dalam Kreativitas</h4>
+                    <p>Mengapa kolaborasi penting dalam mengembangkan kreativitas tim wirausaha? Jelaskan 5 manfaat utama kolaborasi kreatif beserta contoh nyata penerapannya.</p>
+                    <div id="q17" class="answer">
+                        <h4>📝 Jawaban:</h4>
+                        <div style="display: grid; gap: 20px; margin: 20px 0;">
+                            <div style="padding: 20px; background: #667eea; color: white; border-radius: 15px;">
+                                <h4>👥 1. Perspektif Beragam</h4>
+                                <p>Anggota tim dengan latar belakang berbeda memberi ide unik.</p>
+                                <p><strong>Contoh:</strong> Tim startup terdiri dari programmer, desainer, dan marketer yang menghasilkan produk lebih inovatif.</p>
+                            </div>
+                            
+                            <div style="padding: 20px; background: #f093fb; color: white; border-radius: 15px;">
+                                <h4>💡 2. Ide Lebih Kaya</h4>
+                                 <p>Kolaborasi memperbanyak jumlah ide yang bisa diseleksi.</p>
+                                <p><strong>Contoh:</strong> Brainstorming bersama menghasilkan 50 ide kampanye, lalu dipilih 3 terbaik.</p>
+                            </div>
+
+                             <div style="padding: 20px; background: #4facfe; color: white; border-radius: 15px;">
+                                <h4>🚀 3. Inovasi Lebih Cepat</h4>
+                                 <p>Bekerja bersama mempercepat uji coba ide.</p>
+                                <p><strong>Contoh:</strong> Developer dan desainer langsung membuat prototype aplikasi dalam waktu seminggu.</p>
+                            </div>
+
+                            <div style="padding: 20px; background: #43e97b; color: white; border-radius: 15px;">
+                                <h4>🔄 4. Saling Melengkapi Kelebihan</h4>
+                                 <p>Setiap anggota menyumbang keahlian khusus.</p>
+                                <p><strong>Contoh:</strong> Seorang ahli teknologi bekerja sama dengan ahli pemasaran untuk meluncurkan produk digital.</p>
+                            </div>
+
+                            <div style="padding: 20px; background: #43e97b; color: white; border-radius: 15px;">
+                                <h4>🌍 5. Networking & Akses Sumber Daya</h4>
+                                 <p>Kolaborasi membuka akses ke partner baru.</p>
+                                <p><strong>Contoh:</strong>Startup lokal bermitra dengan perusahaan besar untuk distribusi produk.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+<!--/////////////////// SOAL 18 ////////////////////-->
+
+                <div class="question-card" onclick="toggleAnswer('q18')">
+    <h3>🎨 Soal 18: Peran Kreativitas dalam Inovasi Produk</h3>
+    <p>Jelaskan 5 peran utama kreativitas dalam pengembangan inovasi produk dan berikan contoh nyata dari masing-masing peran.</p>
+    <div id="q18" class="answer">
+        <h4>📝 5 Peran Kreativitas dalam Inovasi Produk:</h4>
+        <div style="display: grid; gap: 20px; margin: 20px 0;">
+            
+            <div style="padding: 20px; background: #667eea; color: white; border-radius: 15px;">
+                <h4>1. 💡 Ideasi Produk Baru</h4>
+                <p><strong>Peran:</strong> Kreativitas memicu munculnya ide-ide baru yang unik.</p>
+                <p><strong>Contoh:</strong> Gojek lahir dari ide sederhana memesan ojek via aplikasi.</p>
+            </div>
+
+            <div style="padding: 20px; background: #f093fb; color: white; border-radius: 15px;">
+                <h4>2. 🎯 Diferensiasi Pasar</h4>
+                <p><strong>Peran:</strong> Membantu menciptakan produk berbeda dari kompetitor.</p>
+                <p><strong>Contoh:</strong> Aqua dengan branding “air sehat dalam kemasan” yang membedakan dari air isi ulang biasa.</p>
+            </div>
+
+            <div style="padding: 20px; background: #4facfe; color: white; border-radius: 15px;">
+                <h4>3. 🔧 Penyelesaian Masalah</h4>
+                <p><strong>Peran:</strong> Kreativitas membantu menemukan solusi praktis dari masalah konsumen.</p>
+                <p><strong>Contoh:</strong> GrabFood muncul sebagai solusi kesulitan konsumen mencari makanan cepat dan aman.</p>
+            </div>
+
+            <div style="padding: 20px; background: #43e97b; color: white; border-radius: 15px;">
+                <h4>4. 🚀 Peningkatan Nilai Produk</h4>
+                <p><strong>Peran:</strong> Menambahkan fitur atau desain inovatif agar produk lebih bernilai.</p>
+                <p><strong>Contoh:</strong> Smartphone dengan fitur kamera AI yang meningkatkan pengalaman pengguna.</p>
+            </div>
+
+            <div style="padding: 20px; background: #f6d365; color: white; border-radius: 15px;">
+                <h4>5. 🌍 Adaptasi terhadap Tren</h4>
+                <p><strong>Peran:</strong> Kreativitas memungkinkan produk mengikuti perkembangan zaman.</p>
+                <p><strong>Contoh:</strong> Sepeda listrik booming karena tren ramah lingkungan.</p>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!--/////////////////// SOAL 19 ////////////////////-->
+
+<div class="question-card" onclick="toggleAnswer('q19')">
+    <h3>⚡ Soal 19: Kreativitas di Era Disrupsi</h3>
+    <p>Jelaskan 5 peran penting kreativitas dalam menghadapi era disrupsi teknologi dan sertakan contoh penerapannya.</p>
+    <div id="q19" class="answer">
+        <h4>📝 5 Peran Kreativitas di Era Disrupsi:</h4>
+        <div style="display: grid; gap: 20px; margin: 20px 0;">
+
+            <div style="padding: 20px; background: #667eea; color: white; border-radius: 15px;">
+                <h4>1. 💡 Adaptasi Cepat</h4>
+                <p><strong>Peran:</strong> Membantu individu/organisasi menyesuaikan diri dengan perubahan teknologi.</p>
+                <p><strong>Contoh:</strong> UMKM yang cepat beralih ke e-commerce saat pandemi.</p>
+            </div>
+
+            <div style="padding: 20px; background: #f093fb; color: white; border-radius: 15px;">
+                <h4>2. 🎯 Inovasi Model Bisnis</h4>
+                <p><strong>Peran:</strong> Kreativitas memunculkan cara baru menghasilkan nilai.</p>
+                <p><strong>Contoh:</strong> Netflix mengganti rental DVD jadi layanan streaming.</p>
+            </div>
+
+            <div style="padding: 20px; background: #4facfe; color: white; border-radius: 15px;">
+                <h4>3. 🔧 Penyelesaian Masalah Baru</h4>
+                <p><strong>Peran:</strong> Menjawab tantangan yang muncul dari disrupsi.</p>
+                <p><strong>Contoh:</strong> Layanan fintech hadir untuk mempermudah transaksi tanpa bank fisik.</p>
+            </div>
+
+            <div style="padding: 20px; background: #43e97b; color: white; border-radius: 15px;">
+                <h4>4. 🚀 Diferensiasi Kompetitif</h4>
+                <p><strong>Peran:</strong> Memberi keunggulan berbeda di pasar yang kompetitif.</p>
+                <p><strong>Contoh:</strong> Grab membedakan diri dari ojek biasa dengan fitur pembayaran digital.</p>
+            </div>
+
+            <div style="padding: 20px; background: #f6d365; color: white; border-radius: 15px;">
+                <h4>5. 🌍 Peluang Global</h4>
+                <p><strong>Peran:</strong> Membuka akses pasar dan kerja sama lintas negara.</p>
+                <p><strong>Contoh:</strong> Startup lokal menjual produk kreatif di marketplace internasional.</p>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- Soal 20 -->
+<div class="question-card" onclick="toggleAnswer('q20')">
+    <h3>🔍 Soal 20: Kreativitas dalam Riset Pasar</h3>
+    <p>Jelaskan 5 cara bagaimana kreativitas dapat meningkatkan kualitas riset pasar dan pemahaman konsumen.</p>
+    <div id="q20" class="answer">
+        <h4>📝 Kreativitas dalam Riset Pasar:</h4>
+        <div style="display: grid; gap: 20px; margin: 20px 0;">
+
+            <div style="padding: 20px; background: #667eea; color: white; border-radius: 15px;">
+                <h4>1. 💡 Survei Interaktif</h4>
+                <p><strong>Peran:</strong> Membuat kuesioner kreatif berbentuk kuis/gamifikasi.</p>
+                <p><strong>Contoh:</strong> Perusahaan kosmetik membuat quiz online untuk mengukur jenis kulit konsumen.</p>
+            </div>
+
+            <div style="padding: 20px; background: #f093fb; color: white; border-radius: 15px;">
+                <h4>2. 🎯 Social Listening Kreatif</h4>
+                <p><strong>Peran:</strong> Menggunakan media sosial untuk menangkap insight pelanggan.</p>
+                <p><strong>Contoh:</strong> Brand fashion mengikuti tren TikTok untuk membaca selera remaja.</p>
+            </div>
+
+            <div style="padding: 20px; background: #4facfe; color: white; border-radius: 15px;">
+                <h4>3. 🔧 Observasi Lapangan</h4>
+                <p><strong>Peran:</strong> Mengamati perilaku pengguna langsung di lokasi.</p>
+                <p><strong>Contoh:</strong> Startup transportasi mengamati alur naik-turun penumpang di terminal.</p>
+            </div>
+
+            <div style="padding: 20px; background: #43e97b; color: white; border-radius: 15px;">
+                <h4>4. 🚀 Eksperimen Pasar</h4>
+                <p><strong>Peran:</strong> Mencoba produk secara terbatas untuk melihat reaksi pasar.</p>
+                <p><strong>Contoh:</strong> Starbucks merilis menu musiman untuk mengukur respon konsumen.</p>
+            </div>
+
+            <div style="padding: 20px; background: #f6d365; color: white; border-radius: 15px;">
+                <h4>5. 🌍 Analisis Data Kreatif</h4>
+                <p><strong>Peran:</strong> Mengolah data besar dengan visualisasi kreatif.</p>
+                <p><strong>Contoh:</strong> Dashboard interaktif untuk memetakan tren belanja online.</p>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- Soal 21 -->
+<div class="question-card" onclick="toggleAnswer('q21')">
+    <h3>🌱 Soal 21: Kreativitas dalam Keberlanjutan</h3>
+    <p>Bagaimana kreativitas dapat digunakan untuk mendukung bisnis berkelanjutan? Sebutkan 5 strategi inovatifnya.</p>
+    <div id="q21" class="answer">
+        <h4>📝 Kreativitas dalam Keberlanjutan:</h4>
+        <div style="display: grid; gap: 20px; margin: 20px 0;">
+
+            <div style="padding: 20px; background: #667eea; color: white; border-radius: 15px;">
+                <h4>1. 🌍 Desain Produk Ramah Lingkungan</h4>
+                <p><strong>Strategi:</strong> Gunakan bahan daur ulang untuk mengurangi limbah.</p>
+                <p><strong>Contoh:</strong> Sepatu dari plastik laut daur ulang.</p>
+            </div>
+
+            <div style="padding: 20px; background: #f093fb; color: white; border-radius: 15px;">
+                <h4>2. 🔄 Model Ekonomi Sirkular</h4>
+                <p><strong>Strategi:</strong> Produk bisa dipakai ulang/didaur ulang.</p>
+                <p><strong>Contoh:</strong> Botol minum isi ulang Starbucks.</p>
+            </div>
+
+            <div style="padding: 20px; background: #4facfe; color: white; border-radius: 15px;">
+                <h4>3. ⚡ Energi Alternatif</h4>
+                <p><strong>Strategi:</strong> Menggunakan panel surya/wind energy dalam produksi.</p>
+                <p><strong>Contoh:</strong> Pabrik menggunakan 100% energi terbarukan.</p>
+            </div>
+
+            <div style="padding: 20px; background: #43e97b; color: white; border-radius: 15px;">
+                <h4>4. 🚲 Promosi Gaya Hidup Hijau</h4>
+                <p><strong>Strategi:</strong> Kampanye digital kreatif mengajak pelanggan hidup ramah lingkungan.</p>
+                <p><strong>Contoh:</strong> GrabBike Electric dengan program “Go Green”.</p>
+            </div>
+
+            <div style="padding: 20px; background: #f6d365; color: white; border-radius: 15px;">
+                <h4>5. 📦 Inovasi Packaging</h4>
+                <p><strong>Strategi:</strong> Desain kemasan kreatif dari bahan biodegradable.</p>
+                <p><strong>Contoh:</strong> Kotak makanan dari daun pisang modern.</p>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- Soal 22 -->
+<div class="question-card" onclick="toggleAnswer('q22')">
+    <h3>💼 Soal 22: Kreativitas dalam Kepemimpinan</h3>
+    <p>Jelaskan 5 cara pemimpin dapat menumbuhkan kreativitas dalam tim mereka.</p>
+    <div id="q22" class="answer">
+        <h4>📝 Kreativitas dalam Kepemimpinan:</h4>
+        <div style="display: grid; gap: 20px; margin: 20px 0;">
+
+            <div style="padding: 20px; background: #667eea; color: white; border-radius: 15px;">
+                <h4>1. 🤝 Memberi Kepercayaan</h4>
+                <p><strong>Cara:</strong> Memberi ruang tim mengambil keputusan sendiri.</p>
+                <p><strong>Contoh:</strong> Google memberi kebebasan 20% waktu untuk inovasi.</p>
+            </div>
+
+            <div style="padding: 20px; background: #f093fb; color: white; border-radius: 15px;">
+                <h4>2. 🎯 Menghargai Ide</h4>
+                <p><strong>Cara:</strong> Tidak menolak ide meski terdengar sederhana.</p>
+                <p><strong>Contoh:</strong> CEO menerima ide karyawan untuk program CSR unik.</p>
+            </div>
+
+            <div style="padding: 20px; background: #4facfe; color: white; border-radius: 15px;">
+                <h4>3. 🚀 Menyediakan Fasilitas</h4>
+                <p><strong>Cara:</strong> Memberikan ruang, software, atau budget untuk eksperimen.</p>
+                <p><strong>Contoh:</strong> Kantor startup menyediakan “lab inovasi”.</p>
+            </div>
+
+            <div style="padding: 20px; background: #43e97b; color: white; border-radius: 15px;">
+                <h4>4. 🌟 Memberi Apresiasi</h4>
+                <p><strong>Cara:</strong> Mengakui pencapaian tim meski kecil.</p>
+                <p><strong>Contoh:</strong> Hadiah kecil untuk ide yang diimplementasikan.</p>
+            </div>
+
+            <div style="padding: 20px; background: #f6d365; color: white; border-radius: 15px;">
+                <h4>5. 📚 Mendorong Belajar Terus</h4>
+                <p><strong>Cara:</strong> Memfasilitasi pelatihan kreatif.</p>
+                <p><strong>Contoh:</strong> Workshop design thinking rutin di perusahaan.</p>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- Soal 23 -->
+<div class="question-card" onclick="toggleAnswer('q23')">
+    <h3>🎭 Soal 23: Kreativitas dalam Branding</h3>
+    <p>Sebutkan 5 contoh penerapan kreativitas dalam membangun brand yang kuat dan berikan contohnya.</p>
+    <div id="q23" class="answer">
+        <h4>📝 Kreativitas dalam Branding:</h4>
+        <div style="display: grid; gap: 20px; margin: 20px 0;">
+            <div style="padding: 20px; background: #667eea; color: white; border-radius: 15px;">
+                <h4>1. 💡 Logo Unik</h4>
+                <p><strong>Contoh:</strong> Apple dengan logo apel tergigit.</p>
+            </div>
+            <div style="padding: 20px; background: #f093fb; color: white; border-radius: 15px;">
+                <h4>2. 🎯 Slogan Kreatif</h4>
+                <p><strong>Contoh:</strong> Nike dengan tagline “Just Do It”.</p>
+            </div>
+            <div style="padding: 20px; background: #4facfe; color: white; border-radius: 15px;">
+                <h4>3. 🔧 Storytelling Brand</h4>
+                <p><strong>Contoh:</strong> Dove mengangkat kampanye kecantikan alami.</p>
+            </div>
+            <div style="padding: 20px; background: #43e97b; color: white; border-radius: 15px;">
+                <h4>4. 🚀 Packaging Kreatif</h4>
+                <p><strong>Contoh:</strong> Teh Kotak dengan bentuk praktis dan simpel.</p>
+            </div>
+            <div style="padding: 20px; background: #f6d365; color: white; border-radius: 15px;">
+                <h4>5. 🌍 Marketing Visual</h4>
+                <p><strong>Contoh:</strong> Spotify Wrapped dengan visual personalisasi tahunan.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Soal 24 -->
+<div class="question-card" onclick="toggleAnswer('q24')">
+    <h3>📚 Soal 24: Kreativitas dalam Pendidikan</h3>
+    <p>Jelaskan 5 metode kreatif yang dapat diterapkan guru untuk meningkatkan motivasi belajar siswa.</p>
+    <div id="q24" class="answer">
+        <h4>📝 Kreativitas dalam Pendidikan:</h4>
+        <div style="display: grid; gap: 20px; margin: 20px 0;">
+            <div style="padding: 20px; background: #667eea; color: white; border-radius: 15px;">
+                <h4>1. 🎮 Gamifikasi</h4>
+                <p><strong>Contoh:</strong> Poin reward untuk tugas selesai tepat waktu.</p>
+            </div>
+            <div style="padding: 20px; background: #f093fb; color: white; border-radius: 15px;">
+                <h4>2. 🎤 Presentasi Kreatif</h4>
+                <p><strong>Contoh:</strong> Menggunakan podcast sebagai media presentasi.</p>
+            </div>
+            <div style="padding: 20px; background: #4facfe; color: white; border-radius: 15px;">
+                <h4>3. 📺 Media Interaktif</h4>
+                <p><strong>Contoh:</strong> Video animasi untuk menjelaskan konsep sains.</p>
+            </div>
+            <div style="padding: 20px; background: #43e97b; color: white; border-radius: 15px;">
+                <h4>4. 🚀 Project-Based Learning</h4>
+                <p><strong>Contoh:</strong> Membuat mini startup di kelas bisnis.</p>
+            </div>
+            <div style="padding: 20px; background: #f6d365; color: white; border-radius: 15px;">
+                <h4>5. 🧩 Kolaborasi Kelompok</h4>
+                <p><strong>Contoh:</strong> Diskusi roleplay untuk memecahkan kasus sosial.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Soal 25 -->
+<div class="question-card" onclick="toggleAnswer('q25')">
+    <h3>💡 Soal 25: Kreativitas dalam Pemecahan Masalah</h3>
+    <p>Sebutkan 5 pendekatan kreatif untuk memecahkan masalah kompleks dalam organisasi.</p>
+    <div id="q25" class="answer">
+        <h4>📝 Pendekatan Kreatif dalam Problem Solving:</h4>
+        <div style="display: grid; gap: 20px; margin: 20px 0;">
+            <div style="padding: 20px; background: #667eea; color: white; border-radius: 15px;">
+                <h4>1. 🧠 Design Thinking</h4>
+                <p><strong>Contoh:</strong> Membuat prototype cepat untuk solusi.</p>
+            </div>
+            <div style="padding: 20px; background: #f093fb; color: white; border-radius: 15px;">
+                <h4>2. 🔄 Reverse Thinking</h4>
+                <p><strong>Contoh:</strong> Alihkan fokus: “Bagaimana cara membuat masalah ini lebih buruk?” lalu balikkan jawabannya.</p>
+            </div>
+            <div style="padding: 20px; background: #4facfe; color: white; border-radius: 15px;">
+                <h4>3. 🧩 SCAMPER</h4>
+                <p><strong>Contoh:</strong> Mengubah fungsi produk jadi lebih berguna.</p>
+            </div>
+            <div style="padding: 20px; background: #43e97b; color: white; border-radius: 15px;">
+                <h4>4. 🚀 Brainstorming Visual</h4>
+                <p><strong>Contoh:</strong> Menggunakan mindmap digital.</p>
+            </div>
+            <div style="padding: 20px; background: #f6d365; color: white; border-radius: 15px;">
+                <h4>5. 📊 Analisis Data Kreatif</h4>
+                <p><strong>Contoh:</strong> Menggabungkan statistik dengan visual storytelling.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Soal 26 -->
+<div class="question-card" onclick="toggleAnswer('q26')">
+    <h3>📱 Soal 26: Kreativitas dalam Aplikasi Digital</h3>
+    <p>Bagaimana kreativitas mendorong inovasi dalam pembuatan aplikasi digital? Berikan 5 contohnya.</p>
+    <div id="q26" class="answer">
+        <h4>📝 Kreativitas dalam Aplikasi Digital:</h4>
+        <div style="display: grid; gap: 20px; margin: 20px 0;">
+            <div style="padding: 20px; background: #667eea; color: white; border-radius: 15px;">
+                <h4>1. 🛒 E-Commerce Interaktif</h4>
+                <p><strong>Contoh:</strong> Fitur live shopping di TikTok Shop.</p>
+            </div>
+            <div style="padding: 20px; background: #f093fb; color: white; border-radius: 15px;">
+                <h4>2. 🎮 Gamifikasi</h4>
+                <p><strong>Contoh:</strong> Aplikasi belajar bahasa dengan sistem level.</p>
+            </div>
+            <div style="padding: 20px; background: #4facfe; color: white; border-radius: 15px;">
+                <h4>3. 🗺️ AR/VR Integration</h4>
+                <p><strong>Contoh:</strong> Aplikasi furniture dengan AR untuk menata ruangan.</p>
+            </div>
+            <div style="padding: 20px; background: #43e97b; color: white; border-radius: 15px;">
+                <h4>4. 🚀 AI Personalization</h4>
+                <p><strong>Contoh:</strong> Spotify merekomendasikan lagu sesuai mood pengguna.</p>
+            </div>
+            <div style="padding: 20px; background: #f6d365; color: white; border-radius: 15px;">
+                <h4>5. 🔔 Notifikasi Kreatif</h4>
+                <p><strong>Contoh:</strong> Reminder kesehatan dengan tips harian interaktif.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Soal 27 -->
+<div class="question-card" onclick="toggleAnswer('q27')">
+    <h3>🏢 Soal 27: Kreativitas dalam Manajemen Organisasi</h3>
+    <p>Jelaskan 5 contoh bagaimana kreativitas membantu manajemen organisasi lebih adaptif.</p>
+    <div id="q27" class="answer">
+        <h4>📝 Kreativitas dalam Manajemen Organisasi:</h4>
+        <div style="display: grid; gap: 20px; margin: 20px 0;">
+            <div style="padding: 20px; background: #667eea; color: white; border-radius: 15px;">
+                <h4>1. 📅 Fleksibilitas Kerja</h4>
+                <p><strong>Contoh:</strong> Sistem hybrid working.</p>
+            </div>
+            <div style="padding: 20px; background: #f093fb; color: white; border-radius: 15px;">
+                <h4>2. 📊 Struktur Agile</h4>
+                <p><strong>Contoh:</strong> Tim kecil lintas divisi untuk proyek cepat.</p>
+            </div>
+            <div style="padding: 20px; background: #4facfe; color: white; border-radius: 15px;">
+                <h4>3. 🧩 Rotasi Peran</h4>
+                <p><strong>Contoh:</strong> Karyawan mencoba posisi berbeda.</p>
+            </div>
+            <div style="padding: 20px; background: #43e97b; color: white; border-radius: 15px;">
+                <h4>4. 🚀 Digitalisasi Proses</h4>
+                <p><strong>Contoh:</strong> HR menggunakan aplikasi absensi online.</p>
+            </div>
+            <div style="padding: 20px; background: #f6d365; color: white; border-radius: 15px;">
+                <h4>5. 🌍 Kolaborasi Global</h4>
+                <p><strong>Contoh:</strong> Tim proyek internasional via Zoom.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="question-card" onclick="toggleAnswer('q28')">
+    <h3>📊 Soal 28: Kreativitas dalam Strategi Pemasaran Digital</h3>
+    <p>Sebutkan dan jelaskan 5 peran kreativitas dalam strategi pemasaran digital modern, sertakan contoh nyata.</p>
+    <div id="q28" class="answer">
+        <h4>📝 5 Peran Kreativitas dalam Pemasaran Digital:</h4>
+        <div style="display: grid; gap: 20px; margin: 20px 0;">
+
+            <div style="padding: 20px; background: #667eea; color: white; border-radius: 15px;">
+                <h4>1. 🎥 Konten Visual Menarik</h4>
+                <p><strong>Peran:</strong> Menarik perhatian audiens di tengah banjir informasi.</p>
+                <p><strong>Contoh:</strong> Kampanye TikTok kreatif dari Indomie dengan challenge #IndomieKekinian.</p>
+            </div>
+
+            <div style="padding: 20px; background: #f093fb; color: white; border-radius: 15px;">
+                <h4>2. 💡 Storytelling</h4>
+                <p><strong>Peran:</strong> Menyampaikan nilai produk melalui kisah yang emosional.</p>
+                <p><strong>Contoh:</strong> Iklan Dove yang mengangkat isu kecantikan natural.</p>
+            </div>
+
+            <div style="padding: 20px; background: #4facfe; color: white; border-radius: 15px;">
+                <h4>3. 📱 Personalisasi Konten</h4>
+                <p><strong>Peran:</strong> Kreativitas memungkinkan konten sesuai preferensi audiens.</p>
+                <p><strong>Contoh:</strong> Spotify Wrapped yang menampilkan playlist unik tiap pengguna.</p>
+            </div>
+
+            <div style="padding: 20px; background: #43e97b; color: white; border-radius: 15px;">
+                <h4>4. 🚀 Viral Marketing</h4>
+                <p><strong>Peran:</strong> Menciptakan ide kreatif yang mudah menyebar.</p>
+                <p><strong>Contoh:</strong> Ice Bucket Challenge untuk donasi ALS.</p>
+            </div>
+
+            <div style="padding: 20px; background: #f6d365; color: white; border-radius: 15px;">
+                <h4>5. 🌍 Inovasi Platform</h4>
+                <p><strong>Peran:</strong> Menggunakan teknologi baru untuk menjangkau audiens.</p>
+                <p><strong>Contoh:</strong> Brand fashion menggunakan AR filter Instagram.</p>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div class="question-card" onclick="toggleAnswer('q29')">
+    <h3>🎨 Soal 29: Kreativitas dalam Desain Produk Ramah Lingkungan</h3>
+    <p>Sebutkan 5 contoh kreativitas yang diterapkan dalam desain produk ramah lingkungan.</p>
+    <div id="q29" class="answer">
+        <h4>📝 Kreativitas dalam Desain Produk Ramah Lingkungan:</h4>
+        <div style="display: grid; gap: 20px; margin: 20px 0;">
+
+            <div style="padding: 20px; background: #667eea; color: white; border-radius: 15px;">
+                <h4>1. ♻️ Material Daur Ulang</h4>
+                <p><strong>Peran:</strong> Mengurangi limbah dengan bahan bekas.</p>
+                <p><strong>Contoh:</strong> Sepatu Adidas dari plastik laut daur ulang.</p>
+            </div>
+
+            <div style="padding: 20px; background: #f093fb; color: white; border-radius: 15px;">
+                <h4>2. 🌱 Desain Hemat Energi</h4>
+                <p><strong>Peran:</strong> Produk menggunakan energi minimal.</p>
+                <p><strong>Contoh:</strong> Lampu LED hemat listrik.</p>
+            </div>
+
+            <div style="padding: 20px; background: #4facfe; color: white; border-radius: 15px;">
+                <h4>3. 💧 Efisiensi Air</h4>
+                <p><strong>Peran:</strong> Produk kreatif menekan konsumsi air.</p>
+                <p><strong>Contoh:</strong> Mesin cuci hemat air.</p>
+            </div>
+
+            <div style="padding: 20px; background: #43e97b; color: white; border-radius: 15px;">
+                <h4>4. 🌍 Kemasan Eco-Friendly</h4>
+                <p><strong>Peran:</strong> Menggantikan plastik sekali pakai.</p>
+                <p><strong>Contoh:</strong> Sedotan bambu atau kertas biodegradable.</p>
+            </div>
+
+            <div style="padding: 20px; background: #f6d365; color: white; border-radius: 15px;">
+                <h4>5. 🚲 Mobilitas Hijau</h4>
+                <p><strong>Peran:</strong> Transportasi dengan emisi rendah.</p>
+                <p><strong>Contoh:</strong> Sepeda listrik Lipat.</p>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div class="question-card" onclick="toggleAnswer('q30')">
+    <h3>⚡ Soal 30: Kreativitas dalam Menghadapi Krisis</h3>
+    <p>Sebutkan 5 peran kreativitas dalam menghadapi situasi krisis seperti pandemi.</p>
+    <div id="q30" class="answer">
+        <h4>📝 Kreativitas dalam Menghadapi Krisis:</h4>
+        <div style="display: grid; gap: 20px; margin: 20px 0;">
+
+            <div style="padding: 20px; background: #667eea; color: white; border-radius: 15px;">
+                <h4>1. 💡 Adaptasi Layanan</h4>
+                <p><strong>Peran:</strong> Mengubah layanan agar sesuai kondisi.</p>
+                <p><strong>Contoh:</strong> Restoran membuka layanan delivery online.</p>
+            </div>
+
+            <div style="padding: 20px; background: #f093fb; color: white; border-radius: 15px;">
+                <h4>2. 🎥 Edukasi Digital</h4>
+                <p><strong>Peran:</strong> Menyampaikan informasi lewat media digital.</p>
+                <p><strong>Contoh:</strong> Webinar edukasi kesehatan masyarakat.</p>
+            </div>
+
+            <div style="padding: 20px; background: #4facfe; color: white; border-radius: 15px;">
+                <h4>3. 🚀 Model Bisnis Baru</h4>
+                <p><strong>Peran:</strong> Inovasi usaha untuk bertahan.</p>
+                <p><strong>Contoh:</strong> Event organizer beralih ke konser online.</p>
+            </div>
+
+            <div style="padding: 20px; background: #43e97b; color: white; border-radius: 15px;">
+                <h4>4. 🌍 Kolaborasi Sosial</h4>
+                <p><strong>Peran:</strong> Kerja sama lintas sektor.</p>
+                <p><strong>Contoh:</strong> Startup donasi kolaborasi dengan e-wallet.</p>
+            </div>
+
+            <div style="padding: 20px; background: #f6d365; color: white; border-radius: 15px;">
+                <h4>5. 🔧 Teknologi Penunjang</h4>
+                <p><strong>Peran:</strong> Kreativitas dalam solusi digital.</p>
+                <p><strong>Contoh:</strong> Telemedicine untuk konsultasi online.</p>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div class="question-card" onclick="toggleAnswer('q31')">
+    <h3>📱 Soal 31: Kreativitas dalam Aplikasi Mobile</h3>
+    <p>Jelaskan 5 contoh kreativitas dalam pengembangan aplikasi mobile.</p>
+    <div id="q31" class="answer">
+        <h4>📝 Kreativitas dalam Aplikasi Mobile:</h4>
+        <div style="display: grid; gap: 20px; margin: 20px 0;">
+
+            <div style="padding: 20px; background: #667eea; color: white; border-radius: 15px;">
+                <h4>1. 📍 Lokasi Real-Time</h4>
+                <p><strong>Peran:</strong> Memberikan layanan berbasis lokasi.</p>
+                <p><strong>Contoh:</strong> Grab dan Gojek dengan live-tracking driver.</p>
+            </div>
+
+            <div style="padding: 20px; background: #f093fb; color: white; border-radius: 15px;">
+                <h4>2. 💬 Chatbot Interaktif</h4>
+                <p><strong>Peran:</strong> Layanan pelanggan otomatis.</p>
+                <p><strong>Contoh:</strong> Tokopedia dengan chatbot untuk FAQ.</p>
+            </div>
+
+            <div style="padding: 20px; background: #4facfe; color: white; border-radius: 15px;">
+                <h4>3. 🎮 Gamifikasi</h4>
+                <p><strong>Peran:</strong> Membuat aplikasi lebih menarik.</p>
+                <p><strong>Contoh:</strong> Duolingo dengan sistem level belajar.</p>
+            </div>
+
+            <div style="padding: 20px; background: #43e97b; color: white; border-radius: 15px;">
+                <h4>4. 🛒 Belanja Mudah</h4>
+                <p><strong>Peran:</strong> Kreativitas pada user experience.</p>
+                <p><strong>Contoh:</strong> Shopee dengan fitur live shopping.</p>
+            </div>
+
+            <div style="padding: 20px; background: #f6d365; color: white; border-radius: 15px;">
+                <h4>5. 🎨 UI/UX Unik</h4>
+                <p><strong>Peran:</strong> Desain kreatif meningkatkan kepuasan pengguna.</p>
+                <p><strong>Contoh:</strong> Instagram Stories dengan filter AR.</p>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div class="question-card" onclick="toggleAnswer('q32')">
+    <h3>🌍 Soal 32: Kreativitas dalam Isu Sosial</h3>
+    <p>Jelaskan 5 contoh kreativitas yang digunakan dalam kampanye isu sosial.</p>
+    <div id="q32" class="answer">
+        <h4>📝 Kreativitas dalam Kampanye Isu Sosial:</h4>
+        <div style="display: grid; gap: 20px; margin: 20px 0;">
+
+            <div style="padding: 20px; background: #667eea; color: white; border-radius: 15px;">
+                <h4>1. 🎥 Video Viral Edukatif</h4>
+                <p><strong>Peran:</strong> Meningkatkan kesadaran publik.</p>
+                <p><strong>Contoh:</strong> Video Greenpeace tentang pemanasan global.</p>
+            </div>
+
+            <div style="padding: 20px; background: #f093fb; color: white; border-radius: 15px;">
+                <h4>2. 🎭 Aksi Kreatif</h4>
+                <p><strong>Peran:</strong> Menggunakan seni sebagai media protes.</p>
+                <p><strong>Contoh:</strong> Lukisan mural bertema anti-korupsi.</p>
+            </div>
+
+            <div style="padding: 20px; background: #4facfe; color: white; border-radius: 15px;">
+                <h4>3. 📱 Kampanye Media Sosial</h4>
+                <p><strong>Peran:</strong> Melibatkan partisipasi online.</p>
+                <p><strong>Contoh:</strong> #BlackLivesMatter di Twitter & Instagram.</p>
+            </div>
+
+            <div style="padding: 20px; background: #43e97b; color: white; border-radius: 15px;">
+                <h4>4. 🚲 Gerakan Komunitas</h4>
+                <p><strong>Peran:</strong> Aktivitas nyata yang menginspirasi.</p>
+                <p><strong>Contoh:</strong> Bike to Work untuk kurangi polusi.</p>
+            </div>
+
+            <div style="padding: 20px; background: #f6d365; color: white; border-radius: 15px;">
+                <h4>5. 🎶 Musik sebagai Pesan</h4>
+                <p><strong>Peran:</strong> Lagu untuk menggerakkan masyarakat.</p>
+                <p><strong>Contoh:</strong> Lagu "Heal the World" Michael Jackson.</p>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div class="question-card" onclick="toggleAnswer('q33')">
+    <h3>💻 Soal 33: Kreativitas dalam Pengembangan Website</h3>
+    <p>Sebutkan 5 contoh kreativitas dalam pengembangan website modern.</p>
+    <div id="q33" class="answer">
+        <h4>📝 Kreativitas dalam Website:</h4>
+        <div style="display: grid; gap: 20px; margin: 20px 0;">
+
+            <div style="padding: 20px; background: #667eea; color: white; border-radius: 15px;">
+                <h4>1. 🎨 Desain Responsif</h4>
+                <p><strong>Peran:</strong> Website tetap optimal di berbagai perangkat.</p>
+                <p><strong>Contoh:</strong> Tampilan e-commerce yang menyesuaikan layar HP, tablet, dan desktop.</p>
+            </div>
+
+            <div style="padding: 20px; background: #f093fb; color: white; border-radius: 15px;">
+                <h4>2. ⚡ Animasi Interaktif</h4>
+                <p><strong>Peran:</strong> Membuat pengalaman pengguna lebih menarik.</p>
+                <p><strong>Contoh:</strong> Efek hover tombol atau scroll di portfolio kreatif.</p>
+            </div>
+
+            <div style="padding: 20px; background: #4facfe; color: white; border-radius: 15px;">
+                <h4>3. 🛒 Integrasi E-commerce</h4>
+                <p><strong>Peran:</strong> Mempermudah transaksi online.</p>
+                <p><strong>Contoh:</strong> Website fashion yang menampilkan katalog interaktif dan checkout cepat.</p>
+            </div>
+
+            <div style="padding: 20px; background: #43e97b; color: white; border-radius: 15px;">
+                <h4>4. 🔍 SEO Kreatif</h4>
+                <p><strong>Peran:</strong> Konten dioptimalkan agar mudah ditemukan di mesin pencari.</p>
+                <p><strong>Contoh:</strong> Blog travel dengan keyword unik dan gambar menarik.</p>
+            </div>
+
+            <div style="padding: 20px; background: #f6d365; color: white; border-radius: 15px;">
+                <h4>5. 🎥 Konten Multimedia</h4>
+                <p><strong>Peran:</strong> Memberikan informasi melalui visual dan audio.</p>
+                <p><strong>Contoh:</strong> Website edukasi dengan video tutorial interaktif.</p>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div class="question-card" onclick="toggleAnswer('q34')">
+    <h3>📊 Soal 34: Kreativitas dalam Strategi Pemasaran Konten</h3>
+    <p>Sebutkan 5 contoh kreativitas yang diterapkan dalam strategi pemasaran konten digital.</p>
+    <div id="q34" class="answer">
+        <h4>📝 Kreativitas dalam Pemasaran Konten:</h4>
+        <div style="display: grid; gap: 20px; margin: 20px 0;">
+
+            <div style="padding: 20px; background: #667eea; color: white; border-radius: 15px;">
+                <h4>1. 🎥 Video Pendek</h4>
+                <p><strong>Peran:</strong> Menarik perhatian audiens dengan cepat.</p>
+                <p><strong>Contoh:</strong> Reel Instagram untuk promosi produk baru.</p>
+            </div>
+
+            <div style="padding: 20px; background: #f093fb; color: white; border-radius: 15px;">
+                <h4>2. 📝 Blog Edukatif</h4>
+                <p><strong>Peran:</strong> Membangun kredibilitas brand melalui informasi berguna.</p>
+                <p><strong>Contoh:</strong> Blog skincare yang memberikan tips perawatan kulit.</p>
+            </div>
+
+            <div style="padding: 20px; background: #4facfe; color: white; border-radius: 15px;">
+                <h4>3. 🎮 Gamifikasi</h4>
+                <p><strong>Peran:</strong> Meningkatkan engagement audiens.</p>
+                <p><strong>Contoh:</strong> Kuis interaktif di media sosial untuk hadiah produk.</p>
+            </div>
+
+            <div style="padding: 20px; background: #43e97b; color: white; border-radius: 15px;">
+                <h4>4. 📱 Konten Personalisasi</h4>
+                <p><strong>Peran:</strong> Menyesuaikan konten sesuai preferensi pengguna.</p>
+                <p><strong>Contoh:</strong> Newsletter e-commerce yang menampilkan rekomendasi produk berdasarkan riwayat belanja.</p>
+            </div>
+
+            <div style="padding: 20px; background: #f6d365; color: white; border-radius: 15px;">
+                <h4>5. 🌍 Kolaborasi Influencer</h4>
+                <p><strong>Peran:</strong> Memperluas jangkauan audiens melalui kreativitas influencer.</p>
+                <p><strong>Contoh:</strong> Kampanye makeup dengan beauty influencer terkenal.</p>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div class="question-card" onclick="toggleAnswer('q35')">
+    <h3>⚡ Soal 35: Kreativitas dalam Edukasi Online</h3>
+    <p>Sebutkan 5 contoh kreativitas yang diterapkan dalam edukasi online.</p>
+    <div id="q35" class="answer">
+        <h4>📝 Kreativitas dalam Edukasi Online:</h4>
+        <div style="display: grid; gap: 20px; margin: 20px 0;">
+
+            <div style="padding: 20px; background: #667eea; color: white; border-radius: 15px;">
+                <h4>1. 🎥 Video Interaktif</h4>
+                <p><strong>Peran:</strong> Membuat materi pembelajaran lebih menarik.</p>
+                <p><strong>Contoh:</strong> Video animasi untuk pelajaran IPA di kelas 10.</p>
+            </div>
+
+            <div style="padding: 20px; background: #f093fb; color: white; border-radius: 15px;">
+                <h4>2. 🎮 Gamifikasi</h4>
+                <p><strong>Peran:</strong> Meningkatkan motivasi belajar melalui permainan.</p>
+                <p><strong>Contoh:</strong> Platform Duolingo dengan sistem poin dan level.</p>
+            </div>
+
+            <div style="padding: 20px; background: #4facfe; color: white; border-radius: 15px;">
+                <h4>3. 💬 Forum Diskusi</h4>
+                <p><strong>Peran:</strong> Kreativitas dalam kolaborasi antar siswa.</p>
+                <p><strong>Contoh:</strong> Google Classroom dengan fitur komentar dan diskusi grup.</p>
+            </div>
+
+            <div style="padding: 20px; background: #43e97b; color: white; border-radius: 15px;">
+                <h4>4. 🖌️ Desain Materi Visual</h4>
+                <p><strong>Peran:</strong> Memudahkan pemahaman konsep sulit melalui ilustrasi.</p>
+                <p><strong>Contoh:</strong> Infografis sejarah untuk mapel PPKN.</p>
+            </div>
+
+            <div style="padding: 20px; background: #f6d365; color: white; border-radius: 15px;">
+                <h4>5. 📱 Aplikasi Mobile Edukasi</h4>
+                <p><strong>Peran:</strong> Membuat belajar lebih fleksibel dan mobile-friendly.</p>
+                <p><strong>Contoh:</strong> Quiz online dengan aplikasi Kahoot!.</p>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div class="question-card" onclick="toggleAnswer('q36')">
+    <h3>🌱 Soal 36: Kreativitas dalam Lingkungan Hidup</h3>
+    <p>Sebutkan 5 contoh kreativitas yang membantu pelestarian lingkungan hidup.</p>
+    <div id="q36" class="answer">
+        <h4>📝 Kreativitas dalam Lingkungan Hidup:</h4>
+        <div style="display: grid; gap: 20px; margin: 20px 0;">
+
+            <div style="padding: 20px; background: #667eea; color: white; border-radius: 15px;">
+                <h4>1. ♻️ Daur Ulang Kreatif</h4>
+                <p><strong>Peran:</strong> Mengurangi sampah dengan memanfaatkan kembali material.</p>
+                <p><strong>Contoh:</strong> Tas dari kain bekas atau botol plastik menjadi vas.</p>
+            </div>
+
+            <div style="padding: 20px; background: #f093fb; color: white; border-radius: 15px;">
+                <h4>2. 🌱 Urban Farming</h4>
+                <p><strong>Peran:</strong> Mengoptimalkan lahan terbatas untuk pertanian.</p>
+                <p><strong>Contoh:</strong> Kebun sayur di atap gedung apartemen.</p>
+            </div>
+
+            <div style="padding: 20px; background: #4facfe; color: white; border-radius: 15px;">
+                <h4>3. 💧 Efisiensi Air</h4>
+                <p><strong>Peran:</strong> Menghemat penggunaan air bersih.</p>
+                <p><strong>Contoh:</strong> Sistem irigasi tetes di perkebunan kota.</p>
+            </div>
+
+            <div style="padding: 20px; background: #43e97b; color: white; border-radius: 15px;">
+                <h4>4. 🌍 Kampanye Eco-Friendly</h4>
+                <p><strong>Peran:</strong> Mengedukasi masyarakat tentang lingkungan.</p>
+                <p><strong>Contoh:</strong> Program #ZeroWaste di media sosial.</p>
+            </div>
+
+            <div style="padding: 20px; background: #f6d365; color: white; border-radius: 15px;">
+                <h4>5. 🔋 Energi Terbarukan</h4>
+                <p><strong>Peran:</strong> Mengurangi ketergantungan pada bahan bakar fosil.</p>
+                <p><strong>Contoh:</strong> Panel surya untuk sekolah dan rumah tinggal.</p>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div class="question-card" onclick="toggleAnswer('q37')">
+    <h3>🚀 Soal 37: Kreativitas dalam Teknologi Inovatif</h3>
+    <p>Sebutkan 5 contoh kreativitas dalam pengembangan teknologi inovatif.</p>
+    <div id="q37" class="answer">
+        <h4>📝 Kreativitas dalam Teknologi Inovatif:</h4>
+        <div style="display: grid; gap: 20px; margin: 20px 0;">
+
+            <div style="padding: 20px; background: #667eea; color: white; border-radius: 15px;">
+                <h4>1. 🤖 Robotika Canggih</h4>
+                <p><strong>Peran:</strong> Otomatisasi tugas manusia.</p>
+                <p><strong>Contoh:</strong> Robot pembersih rumah atau gudang.</p>
+            </div>
+
+            <div style="padding: 20px; background: #f093fb; color: white; border-radius: 15px;">
+                <h4>2. 🛰️ Teknologi IoT</h4>
+                <p><strong>Peran:</strong> Menghubungkan perangkat untuk efisiensi dan kontrol.</p>
+                <p><strong>Contoh:</strong> Smart home dengan kontrol lampu dan AC via smartphone.</p>
+            </div>
+
+            <div style="padding: 20px; background: #4facfe; color: white; border-radius: 15px;">
+                <h4>3. 🚗 Mobil Listrik & Otonom</h4>
+                <p><strong>Peran:</strong> Transportasi ramah lingkungan dan otomatis.</p>
+                <p><strong>Contoh:</strong> Tesla dengan fitur self-driving.</p>
+            </div>
+
+            <div style="padding: 20px; background: #43e97b; color: white; border-radius: 15px;">
+                <h4>4. 🧬 Bioteknologi</h4>
+                <p><strong>Peran:</strong> Solusi inovatif dalam kesehatan dan pangan.</p>
+                <p><strong>Contoh:</strong> Vaksin mRNA atau tanaman tahan hama.</p>
+            </div>
+
+            <div style="padding: 20px; background: #f6d365; color: white; border-radius: 15px;">
+                <h4>5. 🌐 AI & Machine Learning</h4>
+                <p><strong>Peran:</strong> Analisis data dan prediksi otomatis.</p>
+                <p><strong>Contoh:</strong> Chatbot AI, rekomendasi produk di e-commerce.</p>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+                
+<!--/////////////////// SOAL BONUS ////////////////////-->
+                <div class="question-card" onclick="toggleAnswer('bonus')">
+                    <h3>🏆 SOAL BONUS: Studi Kasus Komprehensif</h3>
+                    <p>Anda adalah founder startup yang ingin mengembangkan solusi untuk masalah kemacetan di Jakarta. Gunakan semua elemen kreativitas yang telah dipelajari untuk mengembangkan konsep bisnis yang inovatif.</p>
+                    <div id="bonus" class="answer">
+                        <h4>🎯 Penerapan Elemen Kreativitas:</h4>
+                        
+                        <div style="display: grid; gap: 20px; margin: 20px 0;">
+                            <div style="padding: 20px; background: #667eea; color: white; border-radius: 15px;">
+                                <h4>🌱 1. Growth Mindset Approach:</h4>
+                                <ul>
+                                    <li>Melihat kemacetan sebagai opportunity, bukan masalah tak bisa diselesaikan</li>
+                                    <li>Belajar dari kegagalan solusi sebelumnya (busway, ganjil-genap)</li>
+                                    <li>Continuous iteration berdasarkan data dan feedback</li>
+                                </ul>
+                            </div>
+                            
+                            <div style="padding: 20px; background: #f093fb; color: white; border-radius: 15px;">
+                                <h4>🎨 2. Design Thinking Process:</h4>
+                                <div style="background: rgba(255,255,255,0.2); padding: 15px; border-radius: 10px; margin: 10px 0;">
+                                    <strong>❤️ Empathize:</strong>
+                                    <p>Interview commuters, drivers, urban planners. Observe traffic patterns dan behavior. Understand pain points: time loss, stress, pollution, fuel cost</p>
+                                </div>
+                                <div style="background: rgba(255,255,255,0.2); padding: 15px; border-radius: 10px; margin: 10px 0;">
+                                    <strong>📝 Define:</strong>
+                                    <p>Problem statement: "Jakarta commuters need efficient, affordable, dan sustainable mobility solution yang mengurangi stress dan environmental impact"</p>
+                                </div>
+                                <div style="background: rgba(255,255,255,0.2); padding: 15px; border-radius: 10px; margin: 10px 0;">
+                                    <strong>💡 Ideate (menggunakan SCAMPER):</strong>
+                                    <ul>
+                                        <li><strong>Substitute:</strong> Replace private cars dengan shared autonomous vehicles</li>
+                                        <li><strong>Combine:</strong> Integrate public transport dengan ride-sharing dan micro-mobility</li>
+                                        <li><strong>Adapt:</strong> Adapt successful solutions dari Singapore (ERP), London</li>
+                                        <li><strong>Modify:</strong> Modify work hours dengan flexible timing</li>
+                                        <li><strong>Eliminate:</strong> Eliminate need to own private vehicles</li>
+                                        <li><strong>Reverse:</strong> Reverse peak hours dengan incentive structures</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div style="padding: 20px; background: #4facfe; color: white; border-radius: 15px;">
+                                <h4>🛠️ 3. Prototype:</h4>
+                                <div style="background: rgba(255,255,255,0.9); color: #2d3748; padding: 20px; border-radius: 10px; margin: 10px 0;">
+                                    <h5>📱 "Jakarta Mobility as a Service (MaaS)" platform</h5>
+                                    <ul>
+                                        <li>🚌 Integration dengan Transjakarta, MRT, ride-sharing, bike-sharing</li>
+                                        <li>💰 Dynamic pricing based on demand</li>
+                                        <li>🌱 Carbon credit rewards for sustainable choices</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div style="padding: 20px; background: #43e97b; color: white; border-radius: 15px;">
+                                <h4>🧪 4. Test:</h4>
+                                <ul>
+                                    <li>Pilot program di business district</li>
+                                    <li>Partner dengan corporates untuk employee transportation</li>
+                                    <li>Measure: reduced travel time, user satisfaction, environmental impact</li>
+                                </ul>
+                            </div>
+                            
+                            <div style="padding: 20px; background: #fa709a; color: white; border-radius: 15px;">
+                                <h4>🏝️ 5. Blue Ocean Strategy:</h4>
+                                <ul>
+                                    <li>Create new market space: integrated mobility ecosystem</li>
+                                    <li>Tidak hanya compete dengan existing transport, tapi create new value proposition</li>
+                                    <li>Combine convenience, sustainability, cost-effectiveness</li>
+                                </ul>
+                            </div>
+                            
+                            <div style="padding: 20px; background: #fee140; color: #2d3748; border-radius: 15px;">
+                                <h4>💼 6. Business Model Innovation:</h4>
+                                <ul>
+                                    <li><strong>Revenue streams:</strong> Subscription fees, corporate packages, advertising, data analytics</li>
+                                    <li><strong>Value proposition:</strong> Time savings, stress reduction, environmental impact, cost savings</li>
+                                    <li><strong>Key partnerships:</strong> Government, transport operators, corporates, technology providers</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div style="padding: 25px; background: linear-gradient(135deg, #667eea, #764ba2); color: white; border-radius: 15px; text-align: center; margin-top: 20px;">
+                            <h4>📈 Expected Impact:</h4>
+                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-top: 15px;">
+                                <div>
+                                    <h5>30%</h5>
+                                    <p>Reduction in private vehicle usage</p>
+                                </div>
+                                <div>
+                                    <h5>25%</h5>
+                                    <p>Improvement in travel time efficiency</p>
+                                </div>
+                                <div>
+                                    <h5>40%</h5>
+                                    <p>Reduction in transportation stress</p>
+                                </div>
+                                <div>
+                                    <h5>Significant</h5>
+                                    <p>Environmental benefits</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div style="padding: 20px; background: #e6fffa; color: #2d3748; border-radius: 10px; margin-top: 20px; border-left: 5px solid #38b2ac;">
+                            <p><strong>💡 Kesimpulan:</strong> Konsep ini menggabungkan semua elemen kreativitas untuk menghasilkan solusi inovatif yang addressing real problems dengan pendekatan yang sustainable dan scalable.</p>
+                        </div>
+                    </div>
+                </div>
+                <p>Dibuat oleh: Pradipta Endra Maulana</p>
+            
+        </div>
+    </div>
+
+    <script>
+        // Navigation functionality
+        function showSection(sectionId) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.content-section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Remove active class from all buttons
+            const buttons = document.querySelectorAll('.nav-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Add active class to clicked button
+            event.target.classList.add('active');
+            
+            // Update progress bar
+            updateProgressBar();
+        }
+
+        // Toggle quiz answers
+        function toggleAnswer(questionId) {
+            const answer = document.getElementById(questionId);
+            answer.classList.toggle('show');
+        }
+
+        // Progress bar functionality
+        function updateProgressBar() {
+            const sections = document.querySelectorAll('.content-section');
+            const activeSection = document.querySelector('.content-section.active');
+            const sectionIndex = Array.from(sections).indexOf(activeSection);
+            const progress = ((sectionIndex + 1) / sections.length) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+        }
+
+        // Scroll animations
+        function animateOnScroll() {
+            const cards = document.querySelectorAll('.card');
+            cards.forEach(card => {
+                const cardTop = card.getBoundingClientRect().top;
+                const cardVisible = 150;
+                
+                if (cardTop < window.innerHeight - cardVisible) {
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }
+            });
+        }
+
+        // Initialize animations
+        window.addEventListener('scroll', animateOnScroll);
+        window.addEventListener('load', () => {
+            updateProgressBar();
+            animateOnScroll();
+            
+            // Initialize card animations
+            const cards = document.querySelectorAll('.card');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(30px)';
+                card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                
+                setTimeout(() => {
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, index * 100);
+            });
+        });
+
+        // Add hover effects to process steps
+        document.addEventListener('DOMContentLoaded', function() {
+            const processSteps = document.querySelectorAll('.process-step');
+            processSteps.forEach(step => {
+                step.addEventListener('mouseenter', function() {
+                    this.style.transform = 'scale(1.1)';
+                });
+                step.addEventListener('mouseleave', function() {
+                    this.style.transform = 'scale(1)';
+                });
+            });
+        });
+
+        // Keyboard navigation
+        document.addEventListener('keydown', function(e) {
+            const sections = ['konsep', 'mindset', 'karakter', 'eksplorasi', 'inovasi', 'aplikasi', 'quiz'];
+            const currentActive = document.querySelector('.nav-btn.active');
+            const currentIndex = Array.from(document.querySelectorAll('.nav-btn')).indexOf(currentActive);
+            
+            if (e.key === 'ArrowRight' && currentIndex < sections.length - 1) {
+                showSection(sections[currentIndex + 1]);
+                document.querySelectorAll('.nav-btn')[currentIndex + 1].classList.add('active');
+            } else if (e.key === 'ArrowLeft' && currentIndex > 0) {
+                showSection(sections[currentIndex - 1]);
+                document.querySelectorAll('.nav-btn')[currentIndex - 1].classList.add('active');
+            }
+        });
+
+        // Auto-save progress (simulate)
+        setInterval(() => {
+            const activeSection = document.querySelector('.content-section.active');
+            if (activeSection) {
+                localStorage.setItem('lastSection', activeSection.id);
+            }
+        }, 5000);
+
+        // Load saved progress on page load
+        window.addEventListener('load', () => {
+            const savedSection = localStorage.getItem('lastSection');
+            if (savedSection && document.getElementById(savedSection)) {
+                showSection(savedSection);
+                document.querySelector(`[onclick="showSection('${savedSection}')"]`).classList.add('active');
+                document.querySelectorAll('.nav-btn').forEach(btn => {
+                    if (btn.getAttribute('onclick') !== `showSection('${savedSection}')`) {
+                        btn.classList.remove('active');
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
+                                
